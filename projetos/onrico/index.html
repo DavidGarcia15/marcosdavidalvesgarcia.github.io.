@@ -18,6 +18,11 @@
 .video-card video { display:block; width:100%; max-height:78vh; aspect-ratio:9/16; object-fit:contain; background:#080d14; border-radius:10px; }
 .video-card h2 { font-size:1.25rem; margin:.4rem 0; }
 .video-card p { color:var(--ink-soft); }
+.project-details { width:min(100% - 2rem,900px); margin:0 auto; padding:0 0 3rem; }
+.project-details-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem; margin:1.2rem 0 2rem; }
+.project-detail { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem; }
+.project-detail h3 { margin:.1rem 0 .45rem; font-size:1.05rem; }
+.project-detail p { color:var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -37,12 +42,23 @@
 <p class="section-label">Inteligência artificial · Criatura virtual</p>
 <h1>ONriço</h1>
 <p>Um pequeno ouriço virtual que aprende, explora e desenvolve seus próprios interesses. Assista ao trailer oficial do projeto.</p>
-<div class="media-actions"><a class="btn btn-ghost" href="../">← Voltar aos projetos</a><a class="btn btn-primary" href="https://github.com/DavidGarcia15/ONrico-VIDA" target="_blank" rel="noopener">Ver projeto no GitHub</a></div>
+<div class="media-actions"><a class="btn btn-ghost" href="../">← Voltar aos projetos</a><a class="btn btn-primary" href="https://github.com/DavidGarcia15/ONrico-VIDA" target="_blank" rel="noopener">Repositório do projeto</a><a class="btn btn-ghost" href="https://davidgarcia15.github.io/Cabra-da-Peste-Studios/jogos/?id=onrico" target="_blank" rel="noopener">Página no site do estúdio</a></div>
 </div></section>
 <section class="video-stage"><article class="video-card">
 <h2>Trailer oficial</h2><p>Conheça o conceito do ONriço.</p>
 <video controls playsinline preload="metadata"><source src="../../ONrico_Trailer_Oficial_1080x1920_web.mp4" type="video/mp4">Seu navegador não consegue reproduzir este vídeo.</video>
 </article></section>
+<section class="project-details">
+<p class="section-label">Conceito e funcionamento</p><h2>Uma criatura virtual que descobre o próprio mundo</h2>
+<p>ONriço é um experimento de criatura virtual autônoma. Em vez de seguir apenas uma sequência fixa de tarefas, a proposta é que a criatura observe, experimente, registre resultados e construa gradualmente uma história de descobertas. O projeto não afirma que o sistema tenha consciência ou sentimentos.</p>
+<div class="project-details-grid">
+<article class="project-detail"><h3>🌲 Exploração</h3><p>Uma pequena floresta digital com ciclo de dia e noite, objetos e elementos para investigar.</p></article>
+<article class="project-detail"><h3>🧠 Memória e aprendizado</h3><p>Registros episódicos e semânticos ajudam a preservar descobertas e orientar experiências futuras.</p></article>
+<article class="project-detail"><h3>💻 Computador simulado</h3><p>Uma cabana com ferramentas digitais simples que a criatura pode explorar e aprender a utilizar.</p></article>
+<article class="project-detail"><h3>✨ Curiosidade e projetos</h3><p>Perguntas, interesses e pequenos projetos podem surgir, evoluir ou ser abandonados conforme o histórico.</p></article>
+</div>
+<p><strong>Tecnologias:</strong> Python para o agente e sistemas centrais, Godot para a interface visual e SQLite para persistência. O projeto segue em desenvolvimento.</p>
+</section>
 </main>
 <footer class="site-footer"><div class="wrap"><div><strong>Marcos David Alves Garcia</strong><br>Portfólio acadêmico · Petrolina, PE</div>
     <p class="footer-note">Conheça também meu estúdio independente: <a href="https://davidgarcia15.github.io/Cabra-da-Peste-Studios/">Cabra da Peste Studios</a>.</p><p class="footer-note">Projetos autorais em desenvolvimento.</p></div></footer>
