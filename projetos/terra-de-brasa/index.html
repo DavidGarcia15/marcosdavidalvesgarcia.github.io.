@@ -19,6 +19,12 @@
 .video-card p { color:var(--ink-soft); font-size:.92rem; }
 .video-card video { display:block; width:100%; max-height:650px; aspect-ratio:9/16; object-fit:contain; background:#080d14; border-radius:10px; }
 .video-label { color:var(--gold-text)!important; text-transform:uppercase; letter-spacing:.06em; font-size:.75rem!important; font-weight:700; margin-top:.8rem; }
+.project-details { padding:1rem 0 2.5rem; }
+.project-details-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1rem; margin:1.2rem 0 2rem; }
+.project-detail { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem; }
+.project-detail h3 { margin:.1rem 0 .45rem; font-size:1.05rem; }
+.project-detail p,.project-details li { color:var(--ink-soft); }
+.project-details ul { padding-left:1.2rem; }
 @media(min-width:900px){.video-gallery{grid-template-columns:repeat(3,minmax(0,1fr));}}
 </style>
 </head>
@@ -39,7 +45,18 @@
 <p class="section-label">Projeto em desenvolvimento · Godot · 3D</p>
 <h1>Terra de Brasa</h1>
 <p>Uma jornada pelo sertão nordestino de 1929–1930. Aqui estão os vídeos de apresentação do projeto: do trailer principal às pequenas histórias e à vida selvagem da Caatinga.</p>
-<div class="media-actions"><a class="btn btn-ghost" href="../">← Voltar aos projetos</a><a class="btn btn-primary" href="https://github.com/DavidGarcia15/Terra-de-Brasa" target="_blank" rel="noopener">Ver projeto no GitHub</a></div>
+<div class="media-actions"><a class="btn btn-ghost" href="../">← Voltar aos projetos</a><a class="btn btn-primary" href="https://github.com/DavidGarcia15/Terra-de-Brasa" target="_blank" rel="noopener">Repositório do jogo</a><a class="btn btn-ghost" href="https://davidgarcia15.github.io/Cabra-da-Peste-Studios/jogos/terra-de-brasa/" target="_blank" rel="noopener">Página no site do estúdio</a></div>
+</div></section>
+<section class="project-details"><div class="wrap">
+<p class="section-label">O que está sendo construído</p><h2>Um sertão que funciona como mundo, não como cenário</h2>
+<p>Terra de Brasa é um projeto independente desenvolvido em Godot 4. A proposta é criar uma experiência de mundo aberto com identidade nordestina, situada na Caatinga entre 1929 e 1930. O foco está na exploração e na interação entre ambiente, moradores, animais e acontecimentos.</p>
+<div class="project-details-grid">
+<article class="project-detail"><h3>🌵 Ambiente e clima</h3><p>Regiões de sertão seco, serras, rios, brejos, fazendas e povoados, com ciclo de dia e noite, chuva e mudanças na paisagem.</p></article>
+<article class="project-detail"><h3>🏘️ Pessoas e povoados</h3><p>Moradores com rotinas, profissões, memória e relações sociais; reputação e boatos influenciam como o mundo reage.</p></article>
+<article class="project-detail"><h3>🐾 Fauna e exploração</h3><p>Animais com comportamentos próprios, além de atividades de exploração, coleta e outras atividades pelo mundo.</p></article>
+<article class="project-detail"><h3>🐎 Vida no sertão</h3><p>Cavalos com temperamento, vínculo, fôlego e cuidados, integrados à rotina de viagem pelo mapa.</p></article>
+</div>
+<p><strong>Ficha atual:</strong> Godot 4 · versão 0.8.0 em desenvolvimento · foco atual em PC · lançamento e plataformas futuras ainda não anunciados.</p>
 </div></section>
 <section><div class="wrap">
 <div class="video-gallery">
