@@ -642,6 +642,10 @@
     "A Revolução dos Bichos": "Animal Farm"
   });
 
+  Object.assign(translations, {
+    "2026 · cada ponto, um novo capítulo": "2026 · each point, a new chapter"
+  });
+
   var originalText = new WeakMap();
   var originalAttributes = new WeakMap();
   var originalTitle = document.title;
