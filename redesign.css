@@ -3397,3 +3397,6 @@ html.site-lite .story-scene-orbit { display: none !important; }
 html.site-lite .story-scene-copy { opacity: 1 !important; transform: none !important; }
 html.site-lite .story-progress-fill { transition: none !important; }
 html.site-lite .story-rail { backdrop-filter: none !important; background: #071426 !important; }
+
+/* A barra de progresso permanece visível logo abaixo do cabeçalho fixo. */
+.story-progress-track { top: 4.2rem; }
