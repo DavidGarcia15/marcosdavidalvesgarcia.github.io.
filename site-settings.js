@@ -623,6 +623,25 @@
     "Navegação pelos capítulos": "Chapter navigation"
   });
 
+  Object.assign(translations, {
+    "2015 · PETROLINA, PE": "2015 · PETROLINA, BRAZIL",
+    "2023 · MATEMÁTICA": "2023 · MATHEMATICS",
+    "2024 · HISTÓRIA & GEOPOLÍTICA": "2024 · HISTORY & GEOPOLITICS",
+    "2025 · UM ANO DE EXPANSÃO": "2025 · A YEAR OF EXPANSION",
+    "2026 · O ANO ATUAL": "2026 · THE CURRENT YEAR",
+    "CAPÍTULO 01": "CHAPTER 01",
+    "CAPÍTULO 02": "CHAPTER 02",
+    "CAPÍTULO 03": "CHAPTER 03",
+    "CAPÍTULO 04": "CHAPTER 04",
+    "CAPÍTULO 05": "CHAPTER 05",
+    "Arte · Expressão": "Art · Expression",
+    "Matemática · Olimpíada": "Mathematics · Olympiad",
+    "HISTÓRIA & GEOPOLÍTICA": "HISTORY & GEOPOLITICS",
+    "UM ANO DE EXPANSÃO": "A YEAR OF EXPANSION",
+    "O ANO ATUAL": "THE CURRENT YEAR",
+    "A Revolução dos Bichos": "Animal Farm"
+  });
+
   var originalText = new WeakMap();
   var originalAttributes = new WeakMap();
   var originalTitle = document.title;
