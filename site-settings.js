@@ -142,7 +142,7 @@
     "2026 · Júnior 29 · 884/1000 pontos": "2026 · Junior 29 · 884/1,000 points",
     "Medalha de bronze com a obra": "Bronze medal for the book",
     ", de George Orwell. Resultado: 299º lugar na categoria.": ", by George Orwell. Result: 299th place in the category.",
-    "Quatro resultados": "Four results",
+    "Seis registros": "Six records",
     "Um ano de conquistas em 2025": "A year of achievements in 2025",
     "Geopolítica · Geoinformação · Matemática Financeira · Matemática": "Geopolitics · Geoinformation · Financial Mathematics · Mathematics",
     "Medalhas de prata na OBGE e na OBMF, bronze na OBGP e Menção Honrosa Nacional na 20ª OBMEP.": "Silver medals in OBGE and OBMF, bronze in OBGP, and a National Honorable Mention in the 20th OBMEP.",
