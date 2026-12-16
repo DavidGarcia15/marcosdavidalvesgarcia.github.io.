@@ -5,15 +5,38 @@ para ser publicado gratuitamente no GitHub Pages.
 
 ```
 .
-├── index.html            → página inicial
-├── conquistas/index.html → linha do tempo completa de conquistas
-├── sobre/index.html      → apresentação pessoal
-├── style.css              → identidade visual (todas as páginas)
-├── script.js               → menu mobile + filtros da página de conquistas
+├── index.html               → página inicial (céu de conquistas, destaques, áreas)
+├── 404.html                 → página de erro personalizada (GitHub Pages)
+├── conquistas/index.html    → linha do tempo completa de conquistas (filtros por ano/área)
+├── trajetoria/index.html    → narrativa por capítulos da trajetória
+├── sobre/index.html         → apresentação pessoal
+├── projetos/index.html      → projetos digitais e produções
+│   ├── terra-de-brasa/      → vídeos do projeto Terra de Brasa
+│   └── onrico/              → vídeo do projeto ONriço
+├── shotgun-farmers-3d/      → protótipo jogável 3D
+├── assets/                  → imagens locais em domínio público (ex.: pintura da home)
+├── style.css                → identidade visual base (todas as páginas)
+├── redesign.css             → camada visual nova, carregada depois de style.css
+├── site-settings.js         → preferências: tradução PT/EN + Modo Lite
+├── script.js                → menu, filtros, diálogos, revelação em rolagem
 ├── robots.txt
 ├── sitemap.xml
-└── galeria/                → museu-biblioteca virtual 3D e seus módulos
+└── galeria/                 → museu-biblioteca virtual 3D e seus módulos
 ```
+
+### Como as camadas funcionam
+
+- **`style.css`** é a base (tokens, componentes, páginas internas) e **não foi
+  reescrito**; **`redesign.css`** é carregado **depois** dele em todas as
+  páginas e adiciona a linguagem visual nova (herói cinematográfico,
+  constelação de conquistas, medalhão, placas sólidas, cabeçalhos com índice
+  romano, página 404). Assim, mudanças visuais ficam concentradas num arquivo.
+- **`site-settings.js`** mantém o tradutor PT/EN (casa o texto exato com o
+  dicionário `translations`) e o Modo Lite. **Todo texto novo em HTML precisa
+  de entrada correspondente no dicionário**, senão permanece em português
+  quando o visitante ativa o inglês.
+- O museu 3D (`galeria/`) tem CSS próprio (`estilo.css`, `museu.css`,
+  `toca-discos.css`) e **não** usa `redesign.css`.
 
 ---
 
@@ -27,45 +50,30 @@ publica como site de projeto, com esse caminho mais longo; o site funciona
 normalmente nele). Isso já está refletido em:
 
 - `index.html` (tag `<link rel="canonical">`, `og:url` e o JSON-LD)
-- `conquistas/index.html` (mesmos campos)
-- `sobre/index.html` (mesmos campos)
+- `conquistas/index.html`, `trajetoria/index.html`, `sobre/index.html`,
+  `projetos/index.html`, `projetos/terra-de-brasa/index.html`,
+  `projetos/onrico/index.html` e `shotgun-farmers-3d/index.html`
+  (canonical e metadados sociais)
+- `404.html` (canonical e metadados sociais)
 - `galeria/index.html` (canonical e metadados sociais)
 - `robots.txt` (linha `Sitemap:`)
-- `sitemap.xml` (as quatro tags `<loc>`)
+- `sitemap.xml` (todas as tags `<loc>`)
 
 Se um dia renomear o repositório ou trocar de usuário, procure e substitua
-`davidgarcia15.github.io/marcosdavidalvesgarcia.github.io.` nesses mesmos
-seis arquivos.
+`davidgarcia15.github.io/marcosdavidalvesgarcia.github.io.` nesses arquivos
+(a forma mais rápida é uma busca global no repositório).
 
 ---
 
-## 2. Publicar no GitHub Pages
+## 2. Atualizar e publicar no GitHub Pages
 
-1. Crie uma conta no GitHub, caso ainda não tenha.
-2. Crie um repositório novo (botão **New repository**). Pode ser público ou
-   privado — o GitHub Pages do plano gratuito funciona com repositórios
-   públicos; para repositório privado é necessário um plano pago.
-   Sugestão de nome: `portfolio` ou `portfolio-academico`.
-3. Envie os arquivos deste projeto para o repositório. Duas formas:
-   - **Pela interface web**: em *Add file → Upload files*, arraste os
-     arquivos e pastas mantendo a estrutura acima (navegadores baseados em
-     Chrome/Edge permitem arrastar pastas inteiras).
-   - **Pelo terminal (git)**:
-     ```
-     git init
-     git add .
-     git commit -m "Primeira versão do portfólio"
-     git branch -M main
-     git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-     git push -u origin main
-     ```
-4. No repositório, vá em **Settings → Pages**.
-5. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
-6. Em **Branch**, selecione `main` e a pasta `/ (root)`, depois **Save**.
-7. Aguarde alguns minutos. O GitHub mostrará a URL pública, no formato
-   `https://davidgarcia15.github.io/marcosdavidalvesgarcia.github.io./`.
-8. Abra essa URL (de preferência em uma aba anônima) para confirmar que o
-   site está acessível publicamente.
+Este portfólio já está configurado no repositório `DavidGarcia15/marcosdavidalvesgarcia.github.io.`.
+Para publicar uma atualização, envie os arquivos modificados mantendo a estrutura de pastas e faça o commit na branch `main`. O GitHub Pages está configurado para publicar a raiz (`/`) dessa branch.
+
+Depois do commit, confira a publicação em:
+`https://davidgarcia15.github.io/marcosdavidalvesgarcia.github.io./`
+
+Se uma alteração não aparecer imediatamente, atualize a página sem usar o cache do navegador e confira o estado da publicação em **Settings → Pages**.
 
 Se quiser que o site fique na raiz do seu usuário (sem `/SEU-REPOSITORIO/`
 na URL), o nome do repositório precisa ser exatamente
@@ -156,7 +164,9 @@ Referências oficiais usadas neste projeto:
       `[hidden]`; nada é removido do HTML.
 - [x] Tags `canonical` em todas as páginas.
 - [x] `robots.txt` liberando o rastreamento e apontando para o sitemap.
-- [x] `sitemap.xml` com as três URLs públicas.
+- [x] `sitemap.xml` com todas as páginas públicas (9 URLs).
+- [x] Página `404.html` personalizada (servida pelo GitHub Pages em URLs
+      inexistentes), com `noindex` e links de volta ao conteúdo.
 - [x] Dados estruturados JSON-LD (`Person` dentro de `ProfilePage`) na
       página inicial, com apenas informações verificadas.
 - [x] Open Graph e cartões Twitter básicos para compartilhamento em redes sociais.
@@ -228,7 +238,10 @@ como pendente até a conferência do certificado.
 - O JSON-LD usa apenas o distrito/cidade (Petrolina, PE) como localização,
   nunca endereço completo.
 - Não há fotos nem imagens de certificados incluídas por enquanto. A pasta
-  `assets/` será criada quando houver arquivos autorizados e revisados para publicar.
+  `assets/` contém apenas `noite-estrelada.jpg`, reprodução em domínio público
+  da pintura de Van Gogh usada na home e no museu 3D (a URL original do
+  Wikimedia deixou de servir miniaturas). Novas imagens só devem entrar após
+  autorização e revisão de privacidade.
 - A URL pública atual corresponde ao nome literal do repositório, que termina
   em ponto. Se o repositório for renomeado, atualize canonical, Open Graph,
   JSON-LD, robots.txt e sitemap.xml em conjunto.

@@ -274,35 +274,6 @@ body.modo-toque .mira { display: none; }
 .painel-artista { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 0.9rem; font-style: italic; }
 .painel-intro { line-height: 1.6; margin: 0 0 1rem; }
 
-.painel-lista-conquistas {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-  display: grid;
-  gap: 0.55rem;
-}
-.painel-lista-conquistas li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.2rem 0.6rem;
-  align-items: baseline;
-  border-left: 2px solid var(--gold);
-  padding-left: 0.7rem;
-}
-.tag-medalha {
-  grid-row: 1 / 3;
-  align-self: center;
-  background: var(--gold);
-  color: var(--navy-deep);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.15rem 0.5rem;
-  border-radius: 2px;
-  white-space: nowrap;
-}
-.painel-lista-conquistas strong { font-size: 0.92rem; }
-.meta-conquista { grid-column: 2; color: var(--ink-soft); font-size: 0.8rem; }
-
 .painel-credito { font-size: 0.76rem; color: var(--ink-soft); opacity: 0.8; margin: 0 0 1.1rem; }
 
 /* ---------- Controles de toque ---------- */

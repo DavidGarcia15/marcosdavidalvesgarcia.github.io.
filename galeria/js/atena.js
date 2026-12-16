@@ -130,8 +130,8 @@ const respostas = [
     termos: ["van gogh", "noite estrelada", "starry night"],
     texto: "Vincent van Gogh pintou A Noite Estrelada em 1889, durante sua estadia em Saint-Rémy-de-Provence, na França. A composição combina observação e interpretação artística. No museu, a obra simboliza persistência, curiosidade e aprendizagem.",
     fontes: [
-      { texto: "Crédito da obra no Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" },
-      { texto: "Crédito da reprodução", url: "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" }
+      { texto: "Crédito da obra no Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg" },
+      { texto: "Crédito da reprodução", url: "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg" }
     ]
   },
   {

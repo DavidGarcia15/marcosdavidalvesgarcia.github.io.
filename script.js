@@ -21,6 +21,45 @@
     });
   }
 
+  // ---------- Aviso rápido (toast) ----------
+  // Camada visual: fica oculta para leitores de tela (aria-hidden) para
+  // não duplicar as leituras já feitas pelas live regions existentes
+  // (por exemplo, #filter-status na página de conquistas).
+  var toastEl = null;
+  var toastTimer = 0;
+
+  function showToast(texto) {
+    if (!texto) return;
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "obs-toast";
+      toastEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = texto;
+    window.clearTimeout(toastTimer);
+    // Dois quadros de animação: garante que a transição de entrada
+    // comece do estado invisível mesmo quando o aviso já estava na tela.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (toastEl) toastEl.classList.add("is-visible");
+      });
+    });
+    toastTimer = window.setTimeout(function () {
+      if (toastEl) toastEl.classList.remove("is-visible");
+    }, 3400);
+  }
+
+  // ---------- Cabeçalho: fundo sólido ao rolar ----------
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    var syncHeaderState = function () {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+    };
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+    syncHeaderState();
+  }
+
   // ---------- Filtros da página de conquistas ----------
   var filterButtons = document.querySelectorAll(".filter-btn");
   var achievements = document.querySelectorAll(".achievement");
@@ -74,6 +113,12 @@
           });
 
         applyFilters();
+
+        // Confirmação visual do filtro. A leitura acessível continua
+        // sendo feita por #filter-status, que já é uma live region.
+        if (filterStatus) {
+          showToast(filterStatus.textContent);
+        }
       });
     });
 
@@ -89,7 +134,54 @@
   var medalDialog = document.getElementById("medal-dialog");
   var medalDialogContent = medalDialog ? medalDialog.querySelector(".medal-dialog-content") : null;
 
+  // Sem JS, o quadro do céu permanece com o atributo inert (ver
+  // index.html). Com o JS em execução, devolvemos a interatividade às
+  // 11 estrelas antes de qualquer outra coisa.
+  var skyFrame = document.querySelector(".sky-frame");
+  if (skyFrame) {
+    skyFrame.removeAttribute("inert");
+  }
+
   if (medalButtons.length && medalDialog && medalDialogContent) {
+    // Rolagem da página travada enquanto o painel está aberto, com a
+    // largura da barra de rolagem compensada para não deslocar o layout.
+    var pageScrollLocked = false;
+
+    function setPageScrollLock(lock) {
+      if (lock === pageScrollLocked) return;
+      pageScrollLocked = lock;
+      var html = document.documentElement;
+      if (lock) {
+        var barWidth = window.innerWidth - html.clientWidth;
+        html.style.overflow = "hidden";
+        if (barWidth > 0) html.style.paddingRight = barWidth + "px";
+      } else {
+        html.style.overflow = "";
+        html.style.paddingRight = "";
+      }
+    }
+
+    medalDialog.addEventListener("close", function () {
+      setPageScrollLock(false);
+    });
+
+    // Fecha ao clicar fora do conteúdo, no fundo do próprio dialog.
+    // O mousedown registra de onde partiu o clique: arrastar a seleção
+    // de texto para fora do painel não fecha o diálogo por acidente.
+    var pressStartedOnBackdrop = false;
+    medalDialog.addEventListener("mousedown", function (event) {
+      pressStartedOnBackdrop = event.target === medalDialog;
+    });
+    medalDialog.addEventListener("click", function (event) {
+      if (event.target !== medalDialog || !pressStartedOnBackdrop) return;
+      if (typeof medalDialog.close === "function") {
+        medalDialog.close();
+      } else {
+        medalDialog.removeAttribute("open");
+        setPageScrollLock(false);
+      }
+    });
+
     medalButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tpl = document.getElementById(btn.getAttribute("data-template"));
@@ -103,6 +195,7 @@
         } else {
           medalDialog.setAttribute("open", "");
         }
+        setPageScrollLock(true);
       });
     });
   }
@@ -126,142 +219,59 @@
       skyGallery.classList.add("is-visible");
     }
   }
-})();
 
-/*
- * ---------- Seção "Minha Trajetória" ----------
- * A caneta percorre o traço dourado uma única vez quando a seção entra
- * na tela (igual ao padrão da galeria acima), desenhando a linha com
- * stroke-dashoffset e acompanhando a ponta com getPointAtLength.
- * Por padrão (sem JS, ou com prefers-reduced-motion) todo o conteúdo já
- * aparece completo — a animação só esconde os cartões momentos antes de
- * revelá-los, nunca ao carregar a página.
- */
-(function () {
-  "use strict";
+  // ---------- Surpresa discreta: estrela cadente ----------
+  // Digite "estrela" (ou "star") fora de campos de texto: uma estrela
+  // atravessa o céu e o aviso rápido confirma. Nunca aparece no
+  // caminho do visitante e respeita Modo Lite e movimento reduzido.
+  var eggBuffer = "";
+  var eggStarFlying = false;
 
-  var section = document.querySelector(".trajectory");
-  if (!section) {
-    return;
-  }
+  window.addEventListener("keydown", function (event) {
+    var target = event.target;
+    if (target && /^(input|textarea|select)$/i.test(target.tagName)) return;
+    if (target && target.isContentEditable) return;
+    if (!event.key || event.key.length !== 1) return;
 
-  var inkPath = section.querySelector(".trajectory-path-ink");
-  var pen = section.querySelector(".trajectory-pen");
-  var markers = Array.prototype.slice.call(section.querySelectorAll(".trajectory-marker"));
+    eggBuffer = (eggBuffer + event.key.toLowerCase()).slice(-7);
+    if (!/(estrela|star)$/.test(eggBuffer)) return;
+    eggBuffer = "";
 
-  // uma fração (0 a 1) do comprimento do traço por marco, na ordem do DOM
-  var fracoes = [0.1, 0.3, 0.5, 0.7, 0.9];
+    showToast("Estrela cadente registrada.");
 
-  var prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var liteMode = document.documentElement.classList.contains("site-lite");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (liteMode || reduced || eggStarFlying) return;
 
-  if (document.documentElement.classList.contains("site-lite") || prefersReduced || !inkPath || !("IntersectionObserver" in window)) {
-    return;
-  }
+    var star = document.createElement("div");
+    star.className = "obs-shooting-star";
+    star.style.setProperty("--star-top", (8 + Math.random() * 30).toFixed(1) + "vh");
+    document.body.appendChild(star);
 
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function animar() {
-    var total = inkPath.getTotalLength();
-    inkPath.style.strokeDasharray = String(total);
-    inkPath.style.strokeDashoffset = String(total);
-    if (pen) {
-      pen.classList.add("is-drawing");
+    if (typeof star.animate !== "function") {
+      star.remove();
+      return;
     }
 
-    // esconde os cartões só agora, logo antes de começar a desenhar
-    markers.forEach(function (li) {
-      var card = li.querySelector(".trajectory-card");
-      if (card) {
-        card.style.opacity = "0";
-        card.style.transform = "translateY(10px)";
-        card.style.transition =
-          "opacity .5s ease, transform .5s ease, border-color var(--speed), background var(--speed)";
+    eggStarFlying = true;
+    var fly = star.animate([
+      { transform: "translate(0, 0) rotate(7deg)", opacity: 0 },
+      { transform: "translate(14vw, 18px) rotate(7deg)", opacity: 1, offset: 0.14 },
+      {
+        transform: "translate(" + (window.innerWidth + 140) + "px, 54px) rotate(7deg)",
+        opacity: 0
       }
-    });
+    ], { duration: 1500, easing: "cubic-bezier(0.32, 0.08, 0.44, 1)" });
 
-    var DURACAO = 12000;
-    var inicio = null;
-    var revelados = {};
-
-    function quadro(agora) {
-      if (inicio === null) {
-        inicio = agora;
-      }
-      var bruto = Math.min((agora - inicio) / DURACAO, 1);
-      var t = easeInOutCubic(bruto);
-
-      inkPath.style.strokeDashoffset = String(total * (1 - t));
-
-      var ponto = inkPath.getPointAtLength(t * total);
-      if (pen) {
-        pen.setAttribute("transform", "translate(" + ponto.x + " " + ponto.y + ")");
-      }
-
-      fracoes.forEach(function (fracao, indice) {
-        if (!revelados[indice] && bruto >= fracao) {
-          revelados[indice] = true;
-          setTimeout(function () {
-            var li = markers[indice];
-            var card = li ? li.querySelector(".trajectory-card") : null;
-            if (li) {
-              li.classList.add("is-visible");
-            }
-            if (card) {
-              card.style.opacity = "";
-              card.style.transform = "";
-            }
-          }, 150);
-        }
-      });
-
-      if (bruto < 1) {
-        requestAnimationFrame(quadro);
-      } else if (pen) {
-        pen.classList.remove("is-drawing");
-      }
-    }
-
-    requestAnimationFrame(quadro);
-  }
-
-  var jaAnimou = false;
-  var trajectoryObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !jaAnimou) {
-          jaAnimou = true;
-          animar();
-          trajectoryObserver.disconnect();
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
-  trajectoryObserver.observe(section);
+    var flyEnded = function () {
+      star.remove();
+      eggStarFlying = false;
+    };
+    fly.addEventListener("finish", flyEnded);
+    fly.addEventListener("cancel", flyEnded);
+  });
 })();
-
-
-/* Animação da nova trilha vertical da Minha Trajetória */
-(function () {
-  "use strict";
-  var track = document.querySelector(".journey-track");
-  if (!track) return;
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (document.documentElement.classList.contains("site-lite") || reduced || !("IntersectionObserver" in window)) return;
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        track.classList.add("is-animating");
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.12 });
-  observer.observe(track);
-})();
-
 
 /* =====================================================================
    Camada de movimento global — céu, rolagem, cartões e navegação

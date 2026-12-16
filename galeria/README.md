@@ -36,8 +36,8 @@ em módulos com responsabilidades definidas.
 Tecnologia: Three.js via ES modules, carregado por CDN (import map no
 `index.html`, versão fixada em `0.160.0`). Nenhuma dependência externa além
 disso — texturas são geradas por código, sem arquivos de imagem, exceto a
-reprodução de "A Noite Estrelada" (mesma URL do Wikimedia já usada em
-`/style.css`).
+reprodução de "A Noite Estrelada" (`../assets/noite-estrelada.jpg`, cópia
+local em domínio público compartilhada com o `/style.css`).
 
 ## Como estender o museu-biblioteca
 
@@ -106,8 +106,9 @@ para esconder.
 
 ## Créditos das reproduções
 
-- **A Noite Estrelada**: Google Art Project / Wikimedia Commons, obra em
-  domínio público.
+- **A Noite Estrelada**: reprodução local em `../assets/noite-estrelada.jpg`
+  (Wikimedia Commons, `Vincent van Gogh Starry Night.jpg`), obra em domínio
+  público. A URL anterior do Google Art Project deixou de servir miniaturas.
 - **Nenúfares (1916)**: reprodução do Google Art Project, via Wikimedia
   Commons, identificada como domínio público (PD-Art). A página de origem
   está ligada no painel da obra.

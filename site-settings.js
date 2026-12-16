@@ -6,6 +6,12 @@
   "use strict";
 
   var root = document.documentElement;
+
+  // Marca que o JavaScript está ativo, antes mesmo do CSS ser aplicado.
+  // As regras de revelação condicionadas a html.js só escondem conteúdo
+  // quando este script rodou — assim, se o JS falhar, tudo continua visível.
+  root.classList.add("js");
+
   var LANG_KEY = "mdag-site-language";
   var LITE_KEY = "mdag-site-lite";
 
@@ -59,7 +65,7 @@
     "Cada conquista é uma estrela na minha trajetória": "Every achievement is a star in my journey",
     "Toque ou selecione cada ponto de luz sobre a pintura para conhecer uma conquista ou distinção da trajetória.": "Select each point of light on the painting to discover an achievement or distinction from my journey.",
     "A Noite Estrelada": "The Starry Night",
-    ", Vincent van Gogh, 1889 · Museum of Modern Art · reprodução em domínio público (Google Art Project, via Wikimedia Commons)": ", Vincent van Gogh, 1889 · Museum of Modern Art · public-domain reproduction (Google Art Project, via Wikimedia Commons)",
+    ", Vincent van Gogh, 1889 · Museum of Modern Art · reprodução em domínio público (via Wikimedia Commons)": ", Vincent van Gogh, 1889 · Museum of Modern Art · public-domain reproduction (via Wikimedia Commons)",
     "Medalha de ouro": "Gold medal",
     "Medalha de prata": "Silver medal",
     "Medalha de bronze": "Bronze medal",
@@ -121,7 +127,7 @@
     "Ciência, Geopolítica e Literatura": "Science, Geopolitics, and Literature",
     "2026 · Biologia · Geopolítica · Literatura": "2026 · Biology · Geopolitics · Literature",
     "O ano reúne três medalhas: ouro na primeira participação no Torneio Nacional de Biologia (TNBio), prata na terceira participação consecutiva na OBGP e bronze na 16ª Olimpíada de Literatura. Na OL, categoria Júnior 29, a obra": "This year brought three medals: gold in my first National Biology Tournament (TNBio), silver in my third consecutive OBGP participation, and bronze in the 16th Literature Olympiad. In the OL, Junior 29 category, the book",
-    "rendeu 884/1.000 pontos e o 299º lugar. Também houve classificação para a segunda fase da 21ª OBMEP; o resultado final segue aguardando divulgação oficial.": "earned 884/1,000 points and 299th place. I also qualified for the second round of the 21st OBMEP; the final result is still pending official publication.",
+    "rendeu 884/1.000 pontos e o 299º lugar. Também recebi Menção Honrosa Nacional na 21ª OBMEP, repetindo o resultado de 2025.": "earned 884/1,000 points and 299th place. I also received a National Honorable Mention in the 21st OBMEP, repeating my 2025 result.",
     "Resultado da OL": "OL result",
     "Conquistas recentes": "Recent achievements",
     "Últimas edições": "Latest editions",
@@ -166,7 +172,12 @@
     "Portfólio pessoal e independente, sem vínculo institucional com as organizações das olimpíadas citadas. Medalhas, classificações e anos seguem os certificados e resultados informados pelo próprio estudante e, quando disponíveis, as fontes oficiais de cada competição.": "Independent personal portfolio, not affiliated with the olympiad organizations mentioned. Medals, rankings, and years are based on certificates and results reported by the student and, whenever available, official competition sources.",
 
     "Conquistas acadêmicas": "Academic Achievements",
-    "Linha do tempo com todas as olimpíadas e desafios acadêmicos dos quais participei, da edição mais recente à mais antiga. Cada registro indica a competição, o ano, o resultado obtido e a instituição organizadora.": "A timeline of the olympiads and academic challenges I have taken part in, from the most recent to the oldest edition. Each entry shows the competition, year, result, and organizing institution.",
+    "Acervo de premiações · 2015 — 2026": "Award collection · 2015 — 2026",
+    "Catálogo de todas as olimpíadas e desafios acadêmicos dos quais participei, da edição mais recente à mais antiga. Cada registro indica a competição, o ano, o resultado obtido e a instituição organizadora.": "A catalog of every olympiad and academic challenge I have taken part in, from the most recent to the oldest edition. Each entry shows the competition, year, result, and organizing institution.",
+    "Registros": "Records",
+    "Medalhas": "Medals",
+    "Distintões": "Distinctions",
+    "Pendente": "Pending",
     "Ano:": "Year:",
     "Todos": "All",
     "Área:": "Field:",
@@ -178,12 +189,12 @@
     "Geoinformação": "Geoinformation",
     "Literatura": "Literature",
     "Arte": "Art",
-    "11 registros no catálogo. Use os filtros para explorar a lista.": "11 entries in the catalog. Use the filters to explore the list.",
+    "14 registros no catálogo. Use os filtros para explorar a lista.": "14 entries in the catalog. Use the filters to explore the list.",
     "Resultado aguardando": "Result pending",
     "21ª Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP)": "21st Brazilian Public Schools Mathematics Olympiad (OBMEP)",
     "Edição 2026 · Organização: IMPA · Área: Matemática": "2026 edition · Organized by IMPA · Field: Mathematics",
-    "Participação na 21ª edição da OBMEP, em 2026, com classificação para a segunda fase. O resultado final ainda aguarda divulgação oficial e este registro será atualizado quando houver publicação.": "I took part in the 21st OBMEP in 2026 and qualified for the second round. The final result is pending official publication, and this entry will be updated when it is released.",
-    "Participação registrada · Resultado pendente de divulgação.": "Participation recorded · Final result pending publication.",
+    "Na 21ª edição da OBMEP (2026), recebi novamente o Certificado de Menção Honrosa Nacional, repetindo o resultado conquistado na edição anterior (2025). A distinção é diferente das medalhas nacionais de ouro, prata e bronze.": "In the 21st OBMEP (2026), I once again received the National Honorable Mention certificate, repeating the result from the previous edition (2025). This distinction is different from the national gold, silver, and bronze medals.",
+    
     "2026 · Categoria: Júnior 29 · Área: Literatura · Evento em 12 de novembro de 2026": "2026 · Category: Junior 29 · Field: Literature · Event held on November 12, 2026",
     "Resultado individual:": "Individual result:",
     "884 pontos de 1.000": "884 points out of 1,000",
@@ -327,7 +338,7 @@
     "Três medalhas em 2026": "Three medals in 2026",
     "2026 · Biologia · Geopolítica · Literatura": "2026 · Biology · Geopolitics · Literature",
     "O ano reúne três medalhas: ouro na primeira participação no Torneio Nacional de Biologia (TNBio), prata na terceira participação consecutiva na OBGP e bronze na 16ª Olimpíada de Literatura. Na OL, categoria Júnior 29, a obra": "This year brought three medals: gold in my first National Biology Tournament (TNBio), silver in my third consecutive OBGP participation, and bronze in the 16th Literature Olympiad. In the OL, Junior 29 category, the book",
-    "rendeu 884/1.000 pontos e o 299º lugar. Também houve classificação para a segunda fase da 21ª OBMEP; o resultado final segue aguardando divulgação oficial.": "earned 884/1,000 points and 299th place. I also qualified for the second round of the 21st OBMEP; the final result is still pending official publication.",
+    "rendeu 884/1.000 pontos e o 299º lugar. Também recebi Menção Honrosa Nacional na 21ª OBMEP, repetindo o resultado de 2025.": "earned 884/1,000 points and 299th place. I also received a National Honorable Mention in the 21st OBMEP, repeating my 2025 result.",
 
     "Museu-biblioteca virtual": "Virtual Museum-Library",
     "Museu-biblioteca Marcos David — Arte e Conhecimento 3D": "Marcos David Museum-Library — 3D Art and Knowledge",
@@ -396,7 +407,100 @@
     "Por que Marcos gosta de Geopolítica?": "Why is Marcos interested in geopolitics?",
     "Quem pintou A Noite Estrelada?": "Who painted The Starry Night?",
     "Onde ficam as novas salas?": "Where are the new rooms?",
-    "O que posso explorar na Sala de Raciocínio?": "What can I explore in the Reasoning Room?"
+    "O que posso explorar na Sala de Raciocínio?": "What can I explore in the Reasoning Room?",
+
+
+    "História": "History",
+    "Inglês": "English",
+    "Distinções": "Distinctions",
+    "Outros resultados": "Other results",
+    "14 · 2015 — 2026": "14 · 2015 — 2026",
+    "ONHB · Fase 3": "ONHB · Round 3",
+    "ONHB · Fase 2": "ONHB · Round 2",
+    "OBLI · Participação": "OBLI · Participation",
+    "Fase 3": "Round 3",
+    "Fase 2": "Round 2",
+    "Participação": "Participation",
+    "2025 · Área: História do Brasil · Etapa alcançada: 3ª fase": "2025 · Field: Brazilian History · Stage reached: Round 3",
+    "Participação na edição de 2025 da ONHB, avançando até a terceira fase da competição, que propõe desafios de investigação e interpretação histórica a partir de documentos e diferentes fontes.": "I took part in the 2025 ONHB and advanced to the third round of the competition, which challenges students to investigate and interpret history through documents and different sources.",
+    "2025 · Organização: Seleta Educação · Área: Língua Inglesa": "2025 · Organizer: Seleta Educação · Field: English",
+    "Participação na OBLI 2025, competição nacional que trabalha habilidades de leitura, vocabulário, gramática e compreensão do inglês em diferentes contextos.": "I took part in the 2025 OBLI, a national competition focused on reading, vocabulary, grammar, and understanding English in different contexts.",
+    "2024 · Área: História do Brasil · Etapa alcançada: 2ª fase": "2024 · Field: Brazilian History · Stage reached: Round 2",
+    "Participação na edição de 2024 da ONHB, avançando até a segunda fase da competição nacional de conhecimento histórico.": "I took part in the 2024 ONHB and advanced to the second round of the national Brazilian history competition.",
+    "2025 · História · Língua Inglesa · Geopolítica · Matemática Financeira · Geoinformação · Matemática": "2025 · History · English · Geopolitics · Financial Mathematics · Geoinformation · Mathematics",
+    "O ano reuniu seis registros: avancei até a terceira fase da ONHB e participei da OBLI; conquistei bronze na OBGP, prata na OBMF e na OBGE, além de Menção Honrosa Nacional na 20ª OBMEP.": "The year brought six records: I advanced to the third round of the ONHB and took part in the OBLI; I earned bronze in the OBGP, silver in the OBMF and OBGE, and a National Honorable Mention in the 20th OBMEP.",
+    "Em 2024, avancei até a segunda fase da Olimpíada Nacional em História do Brasil (ONHB) e conquistei bronze na minha primeira participação na OBGP — dois interesses que aproximaram ainda mais minha trajetória da História e da Geopolítica.": "In 2024, I advanced to the second round of the Brazilian History Olympiad (ONHB) and earned bronze in my first OBGP participation — two interests that brought my journey closer to History and Geopolitics.",
+    "Seis registros em diferentes áreas: História, Língua Inglesa, Geopolítica, Geoinformação, Matemática Financeira e Matemática.": "Six records across different fields: History, English, Geopolitics, Geoinformation, Financial Mathematics, and Mathematics.",
+    "Ouro no TNBio, prata na OBGP, bronze na Olimpíada de Literatura e Menção Honrosa Nacional na OBMEP.": "Gold in the TNBio, silver in the OBGP, bronze in the Literature Olympiad, and a National Honorable Mention in the OBMEP.",
+    "Na 21ª OBMEP (2026), recebi novamente o Certificado de Menção Honrosa Nacional, repetindo o resultado conquistado na edição anterior (2025).": "In the 21st OBMEP (2026), I once again received the National Honorable Mention certificate, repeating my result from the previous edition (2025).",
+
+    /* ---- Home redesign (hero observatório, céu de conquistas, destaques) ---- */
+    "Observatório acadêmico · Petrolina, PE": "Academic observatory · Petrolina, PE",
+    "Estudante do Ensino Médio · Entusiasta do conhecimento · Futuro professor de História e Geografia": "High school student · Knowledge enthusiast · Future History and Geography teacher",
+    "Venho participando de olimpíadas e desafios acadêmicos em áreas como Geopolítica, Biologia, Geoinformação e Matemática — experiências que foram ampliando minha visão de mundo a cada edição. Entre meus interesses, História e Geografia ocupam um lugar especial: é a área em que pretendo seguir como professor. Também gosto de explorar a Matemática, as Ciências e a Tecnologia, sempre em busca de novos desafios. Este portfólio reúne um pouco dessa trajetória.": "I have taken part in academic olympiads and challenges in areas such as Geopolitics, Biology, Geoinformation, and Mathematics — experiences that kept broadening my view of the world with each edition. Among my interests, History and Geography hold a special place: they are the fields in which I hope to become a teacher. I also enjoy exploring Mathematics, Science, and Technology, always looking for new challenges. This portfolio brings together part of that journey.",
+    "Minha trajetória": "My journey",
+    "Toque ou selecione cada ponto de luz sobre a pintura para conhecer uma conquista ou distinção da trajetória. As linhas ligam momentos que se conectam entre si.": "Select each point of light on the painting to discover an achievement or distinction from my journey. The lines connect moments that relate to one another.",
+    "registros · 2015 — 2026": "entries · 2015 — 2026",
+    "8 medalhas": "8 medals",
+    "Ouro, prata e bronze": "Gold, silver, and bronze",
+    "Menções honrosas e participações": "Honorable mentions and participations",
+    "14 estrelas · 2015 a 2026": "14 stars · 2015 to 2026",
+
+    // Faixa de dados (ticker) da página inicial — itens derivados dos
+    // mesmos 14 registros do catálogo (8 medalhas + 2 menções honrosas +
+    // 1º lugar + 3 participações/etapas).
+    "14 registros · 2015 — 2026": "14 entries · 2015 — 2026",
+    "2 menções honrosas · OBMEP 2025 e 2026": "2 honorable mentions · OBMEP 2025 and 2026",
+    "OBMEP 2026 · Menção Honrosa Nacional": "OBMEP 2026 · National Honorable Mention",
+    "Geopolítica · Biologia · Geoinformação · Matemática · Literatura": "Geopolitics · Biology · Geoinformation · Mathematics · Literature",
+
+    // Aviso rápido (toast): camada visual apenas — a leitura acessível
+    // continua sendo feita pelos status já existentes na página.
+    "Estrela cadente registrada.": "Shooting star logged.",
+    "ExpressArte · 1º lugar": "ExpressArte · 1st place",
+    "Menção Honrosa Nacional — OBMEP, 2026": "National Honorable Mention — OBMEP, 2026",
+    "ExpressArte 2015 — primeiro lugar na categoria desenho": "ExpressArte 2015 — first place in the drawing category",
+    "Um recorte das participações mais recentes. A lista completa, com todos os 14 registros desde 2015, está na página de conquistas.": "A selection of my most recent competitions. The complete list, with all 14 entries since 2015, is available on the Achievements page.",
+    "Prova nacional sobre biologia, biodiversidade e ciência da vida, voltada a estudantes de todo o país. Primeira participação, com resultado em ouro.": "A national competition on Biology, biodiversity, and life sciences, open to students across Brazil. First participation, with a gold medal.",
+    "Medalhas de prata na OBGE e na OBMF, bronze na OBGP e Menção Honrosa Nacional na 20ª OBMEP — distinção que não é medalha.": "Silver medals in OBGE and OBMF, bronze in OBGP, and a National Honorable Mention in the 20th OBMEP — a distinction that is not a medal.",
+    "Conheça também meu estúdio independente:": "Also check out my independent studio:",
+    "Projetos autorais em desenvolvimento.": "Original projects in development.",
+    "Visitar o site do estúdio": "Visit the studio's website",
+    "TikTok do estúdio": "Studio's TikTok",
+    "Projeto em desenvolvimento · Godot · 3D": "Project in development · Godot · 3D",
+    "← Voltar aos projetos": "← Back to projects",
+    "Espaço para novas publicações": "Space for new publications",
+    "Novos projetos serão adicionados conforme forem desenvolvidos. Cada publicação poderá incluir uma descrição, as ferramentas utilizadas, o objetivo, imagens ou demonstrações e, quando houver, um link para acessar o resultado.": "New projects will be added as they are developed. Each publication may include a description, the tools used, the goal, images or demos, and, when available, a link to access the result.",
+    "Desenvolvimento de jogos · Godot · 3D · Mundo aberto": "Game development · Godot · 3D · Open world",
+    "Jogo 3D de mundo aberto ambientado no sertão nordestino por volta de 1929–1930. O projeto busca construir um mundo vivo na Caatinga, com povoados, fauna, flora, clima, personagens e sistemas sociais inspirados na identidade e na história do Nordeste brasileiro.": "An open-world 3D game set in the Brazilian Northeast sertão around 1929–1930. The project aims to build a living world in the Caatinga, with villages, wildlife, flora, weather, characters, and social systems inspired by the identity and history of Northeast Brazil.",
+    "Em desenvolvimento": "In development",
+    "Acessar vídeos": "Watch videos",
+    "Acessar vídeo": "Watch video",
+    "Inteligência artificial · Simulação · Criatura virtual": "Artificial intelligence · Simulation · Virtual creature",
+    "Experimento de criatura virtual autônoma: um pequeno ouriço que começa com conhecimento limitado, explora seu ambiente, aprende a usar ferramentas no computador e desenvolve curiosidades, memórias e projetos próprios ao longo do tempo.": "An autonomous virtual creature experiment: a little hedgehog that starts with limited knowledge, explores its environment, learns to use computer tools, and develops its own curiosities, memories, and projects over time.",
+    "Estúdio independente · Criação de jogos": "Independent studio · Game creation",
+    "Estúdio independente criado para desenvolver experiências digitais com identidade brasileira e nordestina. Reúne projetos autorais, desenvolvimento de jogos, experimentação e uma comunicação que mistura apresentação cinematográfica com humor sertanejo.": "An independent studio created to develop digital experiences with a Brazilian and Northeastern identity. It brings together original projects, game development, experimentation, and communication that mixes cinematic presentation with sertanejo humor.",
+    "Iniciativa independente": "Independent initiative",
+    "Uma jornada pelo sertão nordestino de 1929–1930. Aqui estão os vídeos de apresentação do projeto: do trailer principal às pequenas histórias e à vida selvagem da Caatinga.": "A journey through the Brazilian Northeast sertão of 1929–1930. Here are the project's presentation videos: from the main trailer to the short stories and the wildlife of the Caatinga.",
+    "Ver projeto no GitHub": "View project on GitHub",
+    "Apresentação principal": "Main presentation",
+    "Trailer oficial": "Official trailer",
+    "Uma primeira visão do mundo de Terra de Brasa.": "A first look at the world of Terra de Brasa.",
+    "Seu navegador não consegue reproduzir este vídeo.": "Your browser cannot play this video.",
+    "Humor sertanejo": "Sertanejo humor",
+    "Trailer humorístico": "Comedy trailer",
+    "O sertão, seus moradores e um certo urubu com opiniões.": "The sertão, its residents, and a certain vulture with opinions.",
+    "Fauna e ambiente": "Wildlife and environment",
+    "Vida selvagem": "Wildlife",
+    "Um olhar sobre os animais e a natureza do cenário.": "A look at the animals and nature of the setting.",
+    "Inteligência artificial · Criatura virtual": "Artificial intelligence · Virtual creature",
+    "Um pequeno ouriço virtual que aprende, explora e desenvolve seus próprios interesses. Assista ao trailer oficial do projeto.": "A small virtual hedgehog that learns, explores, and develops its own interests. Watch the project's official trailer.",
+    "Conheça o conceito do ONriço.": "Get to know the concept of ONriço.",
+    "Fora do mapa celeste": "Off the celestial map",
+    "Esta página não existe": "This page does not exist",
+    "O endereço acessado não faz parte deste portfólio — talvez a estrela tenha mudado de lugar. Use os links abaixo para continuar a visita.": "The address you visited is not part of this portfolio — perhaps the star has moved. Use the links below to keep exploring.",
+    "Voltar ao início": "Back to home",
+    "Explorar o museu": "Explore the museum"
 
   };
 
@@ -408,13 +512,26 @@
     "Fechar": "Close",
     "Preferências do site": "Site preferences",
     "Sugestões de perguntas": "Suggested questions",
-    "Digite sua pergunta...": "Type your question..."
+    "Digite sua pergunta...": "Type your question...",
+    "Três medalhas mais recentes e total de registros": "Three most recent medals and total number of entries",
+    "Detalhes da conquista": "Achievement details",
+    "Detalhes da trajetória": "Journey details",
+    "Filtros de conquistas": "Achievement filters",
+    "Filtrar por ano": "Filter by year",
+    "Filtrar por área do conhecimento": "Filter by field of knowledge",
+    "Resumo da trajetória": "Journey summary",
+    "Ver detalhes de 2015": "View details for 2015",
+    "Ver detalhes de 2023": "View details for 2023",
+    "Ver detalhes de 2024": "View details for 2024",
+    "Ver detalhes de 2025": "View details for 2025",
+    "Ver detalhes de 2026": "View details for 2026"
   };
 
   var metaTranslations = {
     "Portfólio acadêmico de Marcos David Alves Garcia: medalhas em Geopolítica, Biologia, Geoinformação e Matemática, além de distinções, projetos e trajetória artística.": "Academic portfolio of Marcos David Alves Garcia: awards in Geopolitics, Biology, Geoinformation, and Mathematics, alongside distinctions, projects, and creative work.",
     "Medalhas e distinções em olimpíadas acadêmicas de Geopolítica, Biologia, Geoinformação, Matemática e outras áreas.": "Medals and distinctions in academic olympiads covering Geopolitics, Biology, Geoinformation, Mathematics, and other fields.",
-    "Linha do tempo com todas as olimpíadas e desafios acadêmicos dos quais participei, da edição mais recente à mais antiga. Cada registro indica a competição, o ano, o resultado obtido e a instituição organizadora.": "A timeline of the academic olympiads and challenges I have taken part in, from newest to oldest. Each entry identifies the competition, year, result, and organizing institution.",
+    "Conheça as conquistas acadêmicas de Marcos David Alves Garcia: medalhas na OBGP, TNBio, OBMF, OBGE, Olimpíada Mandacaru e outras olimpíadas, de 2015 a 2026.": "Discover the academic achievements of Marcos David Alves Garcia: medals at the OBGP, TNBio, OBMF, OBGE, Mandacaru Olympiad, and other olympiads, from 2015 to 2026.",
+    "Catálogo de medalhas e distinções em olimpíadas acadêmicas, de 2015 a 2026.": "A catalog of medals and distinctions in academic olympiads, from 2015 to 2026.",
     "Conheça Marcos David Alves Garcia, seus interesses em História, Geografia, Geopolítica, Matemática e Biologia, além do museu-biblioteca virtual que integra seu portfólio.": "Meet Marcos David Alves Garcia and explore his interests in History, Geography, Geopolitics, Mathematics, and Biology, as well as the virtual museum-library featured in his portfolio.",
     "Museu-biblioteca virtual de Marcos David Alves Garcia: galeria 3D no computador e versão leve no celular, com arte, História, Geografia, rosa dos ventos e atividades.": "Marcos David Alves Garcia’s virtual museum-library: a 3D gallery for computers and a lightweight mobile version, featuring art, History, Geography, a compass rose, and learning activities.",
     "Criação, pesquisa e tecnologia": "Creation, research, and technology"

@@ -1,0 +1,2657 @@
+/* =====================================================================
+   MARCOS DAVID ALVES GARCIA — REDESIGN
+   Direção de arte: "Um observatório de conhecimento, conquistas e
+   descobertas".
+
+   Este arquivo é carregado DEPOIS de style.css e contém a nova
+   linguagem visual do portfólio: superfícies sólidas (nem tudo é
+   vidro), linhas de constelação, placas de exposição, medalhas com
+   material próprio e uma hierarquia tipográfica mais editorial.
+
+   Mantém intactos: conteúdo, filtros, diálogos, modo Lite, idioma
+   inglês, acessibilidade e toda a arquitetura estática existente.
+   ===================================================================== */
+
+/* =====================================================================
+   1. TOKENS
+   ===================================================================== */
+:root {
+  --obs-abyss: #050b16;            /* profundidade máxima — fundo de seções */
+  --obs-surface: #0b1a2e;          /* superfície sólida (não é vidro) */
+  --obs-surface-2: #0e2138;        /* superfície elevada */
+  --obs-surface-3: #12273f;        /* topo da escada de superfícies */
+  --obs-hairline: rgba(220, 187, 121, 0.22);
+  --obs-hairline-soft: rgba(247, 243, 234, 0.1);
+  --obs-gold-bright: #f4dfa8;      /* luz forte dourada */
+  --obs-blueprint: #7ea8d4;        /* luz fria — cartografia/constelação */
+  --obs-blueprint-dim: rgba(126, 168, 212, 0.34);
+  --obs-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+  --obs-shadow-soft: 0 14px 34px -22px rgba(0, 0, 0, 0.75);
+
+  --obs-radius: 6px;
+  --obs-radius-lg: 14px;
+  --obs-max: 1180px;
+  --obs-speed: 260ms;
+
+  --obs-label:
+    0.72rem/1.4 "Public Sans", system-ui, sans-serif;
+}
+
+/* =====================================================================
+   2. SUPERFÍCIES, TIPOGRAFIA E UTILITÁRIOS
+   ===================================================================== */
+
+/* Camada cósmica original usa inset:-2% e criava rolagem horizontal;
+   ancorada na borda do viewport sem estourar a largura. */
+.ambient-cosmos {
+  inset: 0;
+}
+
+/* Fundo do site: mantém A Noite Estrelada, mas recarrega com scroll em
+   telas pequenas e em dispositivos com ponteiro grosseiro — o
+   background-attachment: fixo é caro em celulares. */
+@media (max-width: 900px), (pointer: coarse) {
+  body {
+    background-attachment: scroll, scroll;
+    background-position: center top, center top;
+    background-size: cover, cover;
+  }
+}
+
+/* Rótulo de instrumento: caixa alta, muito espaçado — assinatura do
+   observatório. Usado em kickers, placas e metadados. */
+.obs-label,
+.section-label,
+.project-category,
+.filter-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Cabeçalho de seção editorial: kicker + fio dourado + índice. */
+.obs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.obs-head-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.obs-head-index {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(220, 187, 121, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-head-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--obs-hairline), rgba(220, 187, 121, 0.04));
+  min-width: 2rem;
+}
+
+.obs-head h2,
+.obs-head .sky-gallery-title {
+  margin: 0;
+  max-width: 22ch;
+  color: #f6f1e6;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.obs-head .section-intro {
+  margin: 0;
+  max-width: 46rem;
+  color: rgba(231, 236, 243, 0.76);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+/* =====================================================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ===================================================================== */
+.site-header {
+  background: rgba(6, 14, 26, 0.86);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(220, 187, 121, 0.16);
+  box-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.9);
+}
+
+.site-header .wrap {
+  max-width: var(--obs-max);
+  height: 4.4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.brand::before {
+  content: "✦";
+  color: var(--obs-gold-bright);
+  font-size: 0.72rem;
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.main-nav ul {
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  position: relative;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.45rem;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--obs-gold-bright);
+  box-shadow: 0 0 10px rgba(244, 223, 168, 0.9);
+  transform: translateX(-50%) scale(0);
+  transition: transform var(--obs-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+  transform: translateX(-50%) scale(1);
+}
+
+.main-nav a[aria-current="page"] {
+  border-bottom-color: transparent;
+}
+
+.site-preference-btn {
+  border-radius: 999px;
+  border-color: rgba(220, 187, 121, 0.34);
+}
+
+/* =====================================================================
+   4. HERO CINEMATOGRÁFICO — "OBSERVATÓRIO"
+   Camadas: grade cartográfica → nebulosa → estrelas → constelação →
+   composição de medalhas → conteúdo.
+   ===================================================================== */
+.hero,
+.obs-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+  min-height: min(88vh, 780px);
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  background:
+    radial-gradient(72% 88% at 22% 42%, rgba(3, 8, 16, 0.82) 0%, rgba(3, 8, 16, 0) 72%),
+    linear-gradient(180deg, rgba(5, 11, 22, 0.5), rgba(5, 11, 22, 0.1) 55%, rgba(5, 11, 22, 0.75));
+}
+
+/* Camada 1 — grade de observatório (coordenadas celestes). */
+.obs-hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(126, 168, 212, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 168, 212, 0.055) 1px, transparent 1px);
+  background-size: 74px 74px;
+  mask-image: radial-gradient(ellipse 78% 74% at 62% 46%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 62% 46%, #000 25%, transparent 78%);
+}
+
+/* Camada 2 — nebulosas douradas e azuis, profundidade sem paralaxe. */
+.obs-hero-glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 44% at 74% 34%, rgba(184, 145, 74, 0.2), transparent 68%),
+    radial-gradient(46% 50% at 16% 74%, rgba(52, 96, 150, 0.24), transparent 70%),
+    radial-gradient(30% 34% at 88% 82%, rgba(126, 168, 212, 0.14), transparent 72%);
+}
+
+/* Camada 3 — estrelas de profundidade. */
+.obs-hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.obs-hero-stars i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 2px);
+  height: var(--s, 2px);
+  border-radius: 50%;
+  background: var(--c, #f7e6bd);
+  box-shadow: 0 0 6px 1px rgba(255, 233, 171, 0.5);
+  opacity: 0.5;
+  animation: obs-twinkle var(--d, 7s) ease-in-out var(--a, 0s) infinite alternate;
+}
+
+@keyframes obs-twinkle {
+  from { opacity: 0.16; transform: scale(0.7); }
+  to   { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* Camada 4 — linhas de constelação ligando nós celestes. */
+.obs-hero-constellation {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.obs-hero-constellation .obs-line {
+  fill: none;
+  stroke: rgba(220, 187, 121, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+  stroke-linecap: round;
+}
+
+.obs-hero-constellation .obs-node {
+  fill: rgba(244, 223, 168, 0.95);
+  filter: drop-shadow(0 0 6px rgba(244, 223, 168, 0.8));
+}
+
+.obs-hero-constellation .obs-node-ring {
+  fill: none;
+  stroke: rgba(220, 187, 121, 0.45);
+  stroke-width: 1;
+}
+
+/* ---------- Conteúdo do hero ---------- */
+.obs-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+  width: 100%;
+  max-width: var(--obs-max);
+}
+
+.obs-hero-copy {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: obs-hero-arrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) 120ms forwards;
+}
+
+@keyframes obs-hero-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.obs-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.4rem;
+  color: var(--obs-gold-bright);
+  font: 700 0.72rem/1.4 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.obs-hero-kicker::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--obs-gold-bright));
+}
+
+.obs-hero h1 {
+  margin: 0 0 1.1rem;
+  color: #fdfaf3;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 6.6vw, 5.1rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.obs-hero h1 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(96deg, #e6c98f 4%, #f7e7bd 38%, #c9a25f 72%, #efd9a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.obs-hero-role {
+  margin: 0 0 1.15rem;
+  color: var(--obs-blueprint);
+  font: 600 clamp(0.86rem, 1.5vw, 0.98rem)/1.6 var(--font-body);
+  letter-spacing: 0.06em;
+}
+
+.obs-hero-text {
+  margin: 0;
+  max-width: 40rem;
+  color: rgba(232, 237, 244, 0.82);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.obs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.obs-hero-actions .btn {
+  padding: 0.85rem 1.7rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Instrumento: composição de medalhas ---------- */
+.obs-instrument {
+  position: relative;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  animation: obs-hero-arrive 1000ms cubic-bezier(0.2, 0.75, 0.25, 1) 340ms forwards;
+}
+
+.obs-dial {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Anéis do astrolábio. */
+.obs-dial-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 187, 121, 0.24);
+}
+
+.obs-dial-ring.r1 { inset: 0; border-style: dashed; opacity: 0.6; }
+.obs-dial-ring.r2 { inset: 9%; border-color: rgba(220, 187, 121, 0.4); }
+.obs-dial-ring.r3 {
+  inset: 20%;
+  border-color: rgba(126, 168, 212, 0.28);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(244, 223, 168, 0.12), transparent 58%),
+    radial-gradient(circle at 70% 76%, rgba(126, 168, 212, 0.16), transparent 62%),
+    linear-gradient(160deg, rgba(18, 39, 63, 0.9), rgba(5, 11, 22, 0.95));
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.6),
+    0 26px 60px -30px rgba(0, 0, 0, 0.95);
+}
+
+.obs-dial-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(220, 187, 121, 0.55) 0deg 0.5deg,
+      transparent 0.5deg 15deg
+    );
+  mask: radial-gradient(circle, transparent 62%, #000 63%, #000 66%, transparent 67%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 66%, transparent 67%);
+}
+
+.obs-dial-orbit {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: rgba(244, 223, 168, 0.75);
+  border-right-color: rgba(244, 223, 168, 0.16);
+  animation: obs-orbit 26s linear infinite;
+}
+
+@keyframes obs-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.obs-dial-core {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.obs-dial-core strong {
+  display: block;
+  color: #f8eeda;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.obs-dial-core span {
+  display: block;
+  margin-top: 0.45rem;
+  color: rgba(231, 236, 243, 0.66);
+  font: 600 0.7rem/1.5 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Discos de medalha orbitando o núcleo. */
+.obs-medal-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.obs-medal-float {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.obs-medal-float.m1 { top: -4%;  left: 50%; transform: translateX(-50%); }
+.obs-medal-float.m2 { right: -6%; bottom: 16%; }
+.obs-medal-float.m3 { left: -6%;  bottom: 16%; }
+
+/* ---------- Medalha: material próprio por classe ---------- */
+.medallion {
+  --m1: #8a6429;
+  --m2: #d8b66f;
+  --m3: #f6e6bd;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size, 76px);
+  height: var(--size, 76px);
+  border-radius: 50%;
+  color: #20160a;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.75), transparent 42%),
+    conic-gradient(from 210deg, var(--m1), var(--m2) 22%, var(--m3) 40%, var(--m2) 58%, var(--m1) 78%, var(--m2));
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.22),
+    inset 0 0 18px rgba(0, 0, 0, 0.34),
+    0 14px 30px -12px rgba(0, 0, 0, 0.9),
+    0 0 24px -6px rgba(244, 223, 168, 0.5);
+  font: 700 calc(var(--size, 76px) * 0.24)/1 var(--font-body);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.medallion::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.medallion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.55) 48%, transparent 62%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.medallion-prata {
+  --m1: #5d6a79;
+  --m2: #b9c3ce;
+  --m3: #eef1f4;
+  color: #1c242d;
+}
+
+.medallion-bronze {
+  --m1: #6d4023;
+  --m2: #c08a5c;
+  --m3: #e8bf98;
+  color: #241309;
+}
+
+.medallion-honra {
+  --m1: #2f4a68;
+  --m2: #6d8ba9;
+  --m3: #b6cde2;
+  color: #101c28;
+}
+
+/* Menção honrosa: distintivo, não medalha — losango em vez de disco. */
+.medallion-honra {
+  border-radius: 14%;
+  transform: rotate(45deg);
+}
+
+.medallion-honra > * {
+  transform: rotate(-45deg);
+}
+
+.medallion-pendente {
+  --m1: #33445a;
+  --m2: #6c8098;
+  --m3: #9fb0c4;
+  color: #0d1622;
+  filter: saturate(0.35);
+  opacity: 0.9;
+}
+
+/* Legenda sob o medalhão. */
+.obs-medal-float figcaption {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: rgba(231, 236, 243, 0.7);
+  font: 700 0.62rem/1.4 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* =====================================================================
+   5. SEÇÃO "UM CÉU DE CONQUISTAS"
+   ===================================================================== */
+.sky-gallery {
+  padding: clamp(4.5rem, 8vw, 6.5rem) 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(184, 145, 74, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(5, 11, 22, 0.9), rgba(5, 11, 22, 0.55) 40%, rgba(5, 11, 22, 0.95));
+}
+
+.sky-gallery .obs-head {
+  text-align: center;
+  justify-items: center;
+}
+
+.sky-gallery .obs-head-top {
+  justify-content: center;
+  width: min(100%, 30rem);
+}
+
+.sky-gallery .obs-head h2 {
+  max-width: 26ch;
+}
+
+/* Moldura de exposição: passepartout + dourado. */
+.sky-frame-wrap {
+  position: relative;
+  max-width: 940px;
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.sky-frame {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 10px #0a1524,
+    0 0 0 11px rgba(220, 187, 121, 0.4),
+    0 0 0 22px #060d18,
+    0 44px 90px -34px rgba(0, 0, 0, 0.95);
+}
+
+/* Linhas de constelação ligando as conquistas sobre a pintura. */
+.sky-constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+html.js .sky-constellation path {
+  fill: none;
+  stroke: rgba(244, 223, 168, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.sky-gallery.is-visible .sky-constellation path {
+  opacity: 1;
+  transition-delay: calc(700ms + var(--i, 0) * 90ms);
+}
+
+/* Ponto de conquista — mira de observatório. */
+.medal-star {
+  width: 3rem;
+  height: 3rem;
+  z-index: 4;
+}
+
+.medal-star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 223, 168, 0.55);
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 320ms ease, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.medal-star:hover::before,
+.medal-star:focus-visible::before,
+.medal-star[aria-expanded="true"]::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.medal-star-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 0 12px 4px rgba(244, 223, 168, 0.55);
+}
+
+/* Rótulo que surge ao focar/hover — informação não fica só no mouse. */
+.medal-star-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.55rem);
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.32rem 0.6rem;
+  border: 1px solid rgba(220, 187, 121, 0.4);
+  border-radius: 3px;
+  background: rgba(6, 14, 26, 0.95);
+  color: #f4e7cd;
+  font: 700 0.64rem/1.35 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.medal-star:hover .medal-star-label,
+.medal-star:focus-visible .medal-star-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 620px) {
+  .medal-star { width: 2.5rem; height: 2.5rem; }
+  .medal-star-label {
+    font-size: 0.58rem;
+    padding: 0.26rem 0.48rem;
+  }
+}
+
+.sky-frame-credit {
+  margin-top: 1.6rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid rgba(220, 187, 121, 0.45);
+  text-align: left;
+}
+
+/* Legenda da seção: legenda de museu. */
+.sky-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  margin-top: 2rem;
+  color: rgba(231, 236, 243, 0.68);
+  font: 600 0.72rem/1.5 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sky-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sky-legend i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 1px currentColor;
+}
+
+.sky-legend .k-ouro { background: var(--gold); color: rgba(184, 145, 74, 0.9); }
+.sky-legend .k-prata { background: var(--silver); color: rgba(142, 153, 166, 0.9); }
+.sky-legend .k-honra { background: var(--honor); color: rgba(91, 122, 153, 0.9); }
+
+/* =====================================================================
+   6. PAINEL DE DETALHES (diálogo nativo) — vitrine de museu
+   ===================================================================== */
+dialog.medal-dialog {
+  max-width: 40rem;
+  width: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid rgba(220, 187, 121, 0.4);
+  border-radius: var(--obs-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+    #08152a;
+  box-shadow: 0 50px 110px -40px rgba(0, 0, 0, 0.98);
+}
+
+dialog.medal-dialog::backdrop {
+  background: rgba(3, 7, 14, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+dialog.medal-dialog[open] {
+  animation: obs-panel-in 380ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+@keyframes obs-panel-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.medal-dialog-inner {
+  position: relative;
+  padding: 0;
+}
+
+.medal-dialog-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(244, 223, 168, 0.8), transparent);
+}
+
+.medal-dialog-content {
+  padding: 2.4rem 2.2rem 2.2rem;
+}
+
+.medal-dialog-content h3 {
+  margin-top: 0.85rem;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f8f3e9;
+}
+
+.medal-dialog-content p {
+  color: rgba(233, 238, 245, 0.86);
+  line-height: 1.75;
+}
+
+.medal-dialog-content .achievement-meta {
+  color: var(--obs-blueprint);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.medal-dialog-content .achievement-link {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(220, 187, 121, 0.22);
+}
+
+.medal-dialog-content .achievement-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.medal-dialog-content .achievement-link a::after {
+  content: "↗";
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.medal-dialog-content .pending-note {
+  border-top-style: dashed;
+  border-color: rgba(126, 168, 212, 0.34);
+  color: rgba(231, 236, 243, 0.72);
+}
+
+.medal-dialog-close {
+  top: 1rem;
+  right: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-color: rgba(220, 187, 121, 0.4);
+  background: rgba(6, 14, 26, 0.7);
+  z-index: 2;
+}
+
+/* =====================================================================
+   7. DESTAQUES / EXPOSIÇÃO DE MEDALHAS RECENTES
+   ===================================================================== */
+.highlights {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(5, 11, 22, 0.96), rgba(8, 18, 33, 0.99)),
+    var(--obs-surface);
+  border-top: 1px solid rgba(220, 187, 121, 0.14);
+  border-bottom: 1px solid rgba(220, 187, 121, 0.14);
+}
+
+.highlight-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--obs-hairline-soft);
+  border-left: none;
+  border-radius: var(--obs-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 55%),
+    var(--obs-surface);
+  box-shadow: var(--obs-shadow-soft);
+  overflow: hidden;
+}
+
+.highlight-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), rgba(244, 223, 168, 0.15) 70%, transparent);
+}
+
+.highlight-card::after {
+  background: linear-gradient(105deg, transparent 8%, rgba(255, 255, 255, 0.05) 35%, rgba(255, 231, 183, 0.16) 50%, rgba(255, 255, 255, 0.05) 64%, transparent 90%);
+}
+
+.highlight-card .medal-tag {
+  align-self: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.highlight-card h3,
+.highlight-card h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #f7f2e8;
+}
+
+.highlight-card .meta {
+  color: var(--obs-blueprint);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Número derivado dos registros reais, mostrado como marca da exposição. */
+.obs-figure {
+  position: absolute;
+  top: 0.7rem;
+  right: 1rem;
+  color: rgba(244, 223, 168, 0.16);
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   8. PÁGINA DE CONQUISTAS — MUSEU DE PREMIAÇÕES
+   ===================================================================== */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 4.6rem) 0 clamp(2.4rem, 4vw, 3.4rem);
+  background:
+    radial-gradient(60% 90% at 78% 10%, rgba(184, 145, 74, 0.16), transparent 70%),
+    radial-gradient(50% 80% at 8% 90%, rgba(52, 96, 150, 0.2), transparent 72%),
+    linear-gradient(180deg, rgba(5, 11, 22, 0.9), rgba(5, 11, 22, 0.55));
+  border-bottom: 1px solid rgba(220, 187, 121, 0.16);
+}
+
+.page-hero::before {
+  background:
+    linear-gradient(rgba(126, 168, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 168, 212, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 100% at 70% 0%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 70% 0%, #000, transparent 75%);
+}
+
+.page-hero .wrap {
+  position: relative;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.4rem, 5.4vw, 3.9rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 18ch;
+}
+
+.page-hero p {
+  max-width: 44rem;
+  color: rgba(231, 236, 243, 0.8);
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+/* Filtros: barra de instrumento. */
+.filters {
+  background: rgba(7, 16, 30, 0.97);
+  border-bottom: 1px solid rgba(220, 187, 121, 0.18);
+  padding: 1.3rem 0 1.2rem;
+  box-shadow: 0 16px 40px -34px rgba(0, 0, 0, 1);
+}
+
+.filters .wrap {
+  max-width: var(--obs-max);
+}
+
+.filter-group {
+  gap: 0.5rem;
+}
+
+.filter-label {
+  color: var(--obs-blueprint);
+  min-width: 3.6rem;
+}
+
+.filter-btn {
+  border-radius: 999px;
+  border-color: rgba(247, 243, 234, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #d9b671, #b8914a);
+  border-color: #e6c98f;
+  color: #081322;
+  font-weight: 700;
+}
+
+.filter-status {
+  color: rgba(231, 236, 243, 0.66);
+  letter-spacing: 0.04em;
+}
+
+/* Linha do tempo como corredor de exposição. */
+.timeline {
+  padding: clamp(2.6rem, 5vw, 4rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.timeline .wrap {
+  max-width: var(--obs-max);
+}
+
+.timeline-list::before {
+  left: 6.4rem;
+  background: linear-gradient(180deg, transparent, rgba(220, 187, 121, 0.55) 5%, rgba(220, 187, 121, 0.55) 95%, transparent);
+  width: 1px;
+}
+
+.year-group {
+  margin-bottom: 3.4rem;
+}
+
+/* Placa de ano: letreiro de sala. */
+.year-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 8.6rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  color: #f6eeda;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.year-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(220, 187, 121, 0.55), rgba(220, 187, 121, 0.03));
+}
+
+.achievement {
+  grid-template-columns: 5.8rem 1.2rem 1fr;
+}
+
+/* Cartão-exposição: placa sólida com medalhão próprio. */
+.achievement-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1.4rem;
+  margin-left: 1.1rem;
+  padding: 1.5rem 1.7rem 1.6rem;
+  border: 1px solid var(--obs-hairline-soft);
+  border-radius: var(--obs-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%),
+    var(--obs-surface);
+  box-shadow: var(--obs-shadow-soft);
+}
+
+.achievement-card::after {
+  left: -80%;
+}
+
+.achievement-card .medallion {
+  grid-row: 1 / span 5;
+  align-self: start;
+}
+
+.achievement-top,
+.achievement-card h3,
+.achievement-card .achievement-meta,
+.achievement-card p,
+.achievement-card .pending-note,
+.achievement-card .achievement-link {
+  grid-column: 2;
+}
+
+.achievement-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.15rem, 2.1vw, 1.42rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #f8f3e9;
+}
+
+.achievement-card .achievement-meta {
+  color: var(--obs-blueprint);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.achievement-card p {
+  color: rgba(233, 238, 245, 0.85);
+  line-height: 1.72;
+}
+
+.achievement-card.is-pending {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(126, 168, 212, 0.05) 0 12px,
+      transparent 12px 24px
+    ),
+    var(--obs-surface);
+  border-style: dashed;
+  border-color: rgba(126, 168, 212, 0.4);
+}
+
+.achievement-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.achievement-link a::after {
+  content: "↗";
+  font-size: 0.82em;
+  opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+  .timeline-list::before { left: 0.7rem; }
+  .year-heading { margin-left: 2.4rem; }
+  .achievement { grid-template-columns: 1.2rem 1fr; }
+  .achievement-card {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0.9rem;
+    padding: 1.3rem 1.2rem 1.4rem;
+    gap: 0.3rem;
+  }
+  .achievement-card .medallion { grid-row: auto; margin-bottom: 0.6rem; }
+  .achievement-top,
+  .achievement-card h3,
+  .achievement-card .achievement-meta,
+  .achievement-card p,
+  .achievement-card .pending-note,
+  .achievement-card .achievement-link { grid-column: 1; }
+}
+
+/* Nota de projeto ao fim da página. */
+.achievement-project-note .project-device-note {
+  border: 1px solid var(--obs-hairline-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--obs-radius);
+  background: var(--obs-surface);
+  padding: 1.5rem 1.6rem;
+}
+
+/* =====================================================================
+   9. ÁREAS DE INTERESSE — identidades por disciplina
+   ===================================================================== */
+.area-list {
+  gap: 1.2rem;
+}
+
+.area-list li {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.4rem;
+  border: 1px solid var(--obs-hairline-soft);
+  border-radius: var(--obs-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 60%),
+    rgba(11, 26, 46, 0.86);
+  overflow: hidden;
+}
+
+.area-list li::before {
+  content: attr(data-glyph);
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  color: rgba(244, 223, 168, 0.16);
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.area-list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--area-accent, var(--gold));
+}
+
+.area-list li[data-area="historia"]   { --area-accent: #c9a25f; }
+.area-list li[data-area="geopolitica"]{ --area-accent: #7ea8d4; }
+.area-list li[data-area="matematica"] { --area-accent: #9ec9a8; }
+.area-list li[data-area="ciencias"]   { --area-accent: #d9a15f; }
+.area-list li[data-area="tecnologia"] { --area-accent: #a99be0; }
+
+.area-list h3 {
+  position: relative;
+  margin-bottom: 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #f7f2e8;
+}
+
+.area-list p {
+  position: relative;
+  color: rgba(231, 236, 243, 0.74);
+}
+
+/* =====================================================================
+   10. FONTES / LINKS
+   ===================================================================== */
+.source-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 0.9rem 1.1rem;
+  border-color: var(--obs-hairline-soft);
+  background: rgba(11, 26, 46, 0.7);
+  transition: border-color var(--obs-speed), background var(--obs-speed),
+              transform var(--obs-speed), box-shadow var(--obs-speed);
+}
+
+.source-list a:hover {
+  border-color: rgba(220, 187, 121, 0.55);
+  background: rgba(14, 33, 56, 0.9);
+  box-shadow: var(--obs-shadow-soft);
+  transform: translateX(4px);
+}
+
+.source-list a::after {
+  content: "↗";
+  color: rgba(244, 223, 168, 0.6);
+}
+
+.source-list .label {
+  flex: 1 1 auto;
+  text-align: right;
+}
+
+/* =====================================================================
+   11. PÁGINA SOBRE — composição editorial
+   ===================================================================== */
+.about-section {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+.about-section .prose {
+  max-width: 46rem;
+}
+
+.about-section h2 {
+  position: relative;
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f8f3e9;
+}
+
+.about-section h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--obs-gold-bright), transparent);
+}
+
+.about-section h2:first-of-type {
+  margin-top: 0;
+}
+
+.about-section p {
+  color: rgba(233, 238, 245, 0.85);
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+
+.callout {
+  border: 1px solid var(--obs-hairline-soft);
+  border-left: 3px solid var(--obs-gold-bright);
+  border-radius: var(--obs-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 60%),
+    var(--obs-surface);
+  padding: 1.4rem 1.6rem;
+  color: rgba(231, 236, 243, 0.82);
+  backdrop-filter: none;
+}
+
+/* =====================================================================
+   12. PROJETOS — cada projeto com identidade própria
+   ===================================================================== */
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+  border: 1px solid var(--obs-hairline-soft);
+  border-radius: var(--obs-radius-lg);
+  background: var(--obs-surface);
+  overflow: hidden;
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 360ms ease, box-shadow 420ms ease;
+}
+
+.project-card::before { display: none; }
+
+.project-card::after {
+  top: -40%;
+  left: -90%;
+  width: 45%;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes obs-ember {
+  from { opacity: 0.55; transform: translateY(4px); }
+  to   { opacity: 1;   transform: translateY(-4px); }
+}
+
+.project-category {
+  color: var(--obs-blueprint);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+
+.project-card h2,
+.project-card h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #f8f3e9;
+}
+
+.project-card p {
+  margin: 0;
+  color: rgba(231, 236, 243, 0.76);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.project-status {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem !important;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(244, 223, 168, 0.36);
+  border-radius: 999px;
+  background: rgba(244, 223, 168, 0.09);
+  color: #f0dcae !important;
+  font: 700 0.68rem/1.4 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-status::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.project-status[data-status="arquivo"] {
+  border-color: rgba(126, 168, 212, 0.4);
+  background: rgba(126, 168, 212, 0.1);
+  color: #bcd6f0 !important;
+}
+
+.project-device-note {
+  margin: 0.3rem 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--obs-blueprint);
+  background: rgba(126, 168, 212, 0.09);
+  color: rgba(231, 236, 243, 0.78);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.1rem;
+  margin-top: auto !important;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(247, 243, 234, 0.09);
+  font-size: 0.92rem;
+}
+
+.project-links a:not(.btn) {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(220, 187, 121, 0.4);
+  padding-bottom: 1px;
+}
+
+.project-links a:not(.btn):hover {
+  border-bottom-color: var(--obs-gold-bright);
+  color: var(--obs-gold-bright);
+}
+
+.project-note {
+  margin-top: 2.6rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--obs-hairline-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--obs-radius);
+  background: var(--obs-surface);
+  color: rgba(231, 236, 243, 0.78);
+  backdrop-filter: none;
+}
+
+/* =====================================================================
+   13. PÁGINAS DE VÍDEO (Terra de Brasa / ONriço)
+   ===================================================================== */
+.media-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-hero .wrap {
+  max-width: 900px;
+}
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+.video-gallery {
+  gap: 1.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.video-card {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--obs-hairline-soft);
+  border-radius: var(--obs-radius-lg);
+  background: var(--obs-surface);
+  overflow: hidden;
+  box-shadow: var(--obs-shadow-soft);
+}
+
+.video-card > *:not(video) {
+  padding-left: 1.3rem;
+  padding-right: 1.3rem;
+}
+
+.video-card video {
+  background: #050b14;
+  border-radius: 0;
+}
+
+.video-card .video-label {
+  margin-top: 1.2rem;
+  color: var(--obs-blueprint) !important;
+}
+
+.video-card h2 {
+  color: #f8f3e9;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.video-card p {
+  color: rgba(231, 236, 243, 0.76);
+}
+
+.video-card .video-label + h2 {
+  margin-top: 0.2rem;
+}
+
+.video-card > p:last-child {
+  padding-bottom: 1.4rem;
+}
+
+.video-stage {
+  padding-bottom: 4.5rem;
+}
+
+/* =====================================================================
+   14. RODAPÉ
+   ===================================================================== */
+.site-footer {
+  position: relative;
+  background:
+    radial-gradient(60% 100% at 84% 0%, rgba(184, 145, 74, 0.14), transparent 70%),
+    var(--obs-abyss);
+  border-top: 1px solid rgba(220, 187, 121, 0.22);
+  padding: 3.2rem 0 2.8rem;
+}
+
+.site-footer .wrap {
+  max-width: var(--obs-max);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.4rem 3rem;
+}
+
+.site-footer strong {
+  color: #f6eeda;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.site-footer > .wrap > div:first-child {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.site-footer > .wrap > div:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--obs-gold-bright), transparent);
+}
+
+.footer-note {
+  max-width: none;
+  color: rgba(231, 236, 243, 0.62);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.site-footer .footer-note:last-child {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(247, 243, 234, 0.09);
+}
+
+@media (max-width: 760px) {
+  .site-footer .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =====================================================================
+   15. PÁGINA 404
+   ===================================================================== */
+.obs-notfound {
+  display: grid;
+  place-items: center;
+  min-height: min(72vh, 640px);
+  text-align: center;
+  background:
+    radial-gradient(60% 70% at 50% 30%, rgba(184, 145, 74, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(5, 11, 22, 0.9), rgba(5, 11, 22, 0.98));
+}
+
+.obs-notfound-code {
+  color: transparent;
+  background: linear-gradient(160deg, #f4dfa8, #b8914a 60%, #8a6429);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  margin: 0;
+}
+
+.obs-notfound h1 {
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.obs-notfound p {
+  max-width: 34rem;
+  margin-inline: auto;
+  color: rgba(231, 236, 243, 0.76);
+}
+
+.obs-notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+/* =====================================================================
+   16. REVELAÇÃO EM ROLAGEM E PROFUNDIDADE
+   ===================================================================== */
+.reveal-item {
+  will-change: opacity, transform;
+}
+
+/* Profundidade sutil no cursor (apenas mouse). */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(220, 187, 121, 0.55);
+    box-shadow:
+      0 32px 60px -30px rgba(0, 0, 0, 0.95),
+      0 0 30px -12px rgba(220, 187, 121, 0.35);
+  }
+
+  .highlight-card:hover {
+    border-color: rgba(220, 187, 121, 0.5);
+  }
+
+  .area-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--obs-shadow-soft);
+  }
+}
+
+/* =====================================================================
+   17. MODO LITE — reduz efeitos pesados sem remover conteúdo
+   ===================================================================== */
+html.site-lite .obs-hero-grid,
+html.site-lite .obs-hero-stars,
+html.site-lite .obs-hero-constellation,
+html.site-lite .obs-dial-ticks,
+html.site-lite .obs-dial-orbit,
+html.site-lite .sky-constellation {
+  display: none !important;
+}
+
+html.site-lite .obs-hero,
+html.site-lite .hero {
+  min-height: 0;
+}
+
+html.site-lite .obs-hero-copy,
+html.site-lite .obs-instrument {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+html.site-lite .obs-medal-float,
+html.site-lite .obs-hero-stars i {
+  animation: none !important;
+}
+
+html.site-lite .obs-hero-glow {
+  animation: none !important;
+  opacity: 0.6;
+}
+
+html.site-lite .site-header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #071426 !important;
+}
+
+html.site-lite .obs-dial-ring.r3 {
+  box-shadow: none !important;
+}
+
+html.site-lite .medallion {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.site-lite .medallion::after {
+  display: none !important;
+}
+
+html.site-lite .project-card,
+html.site-lite .achievement-card,
+html.site-lite .highlight-card,
+html.site-lite .area-list li,
+html.site-lite .video-card,
+html.site-lite .callout,
+html.site-lite .project-note {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.site-lite .achievement-card::after,
+html.site-lite .project-card::after {
+  display: none !important;
+}
+
+html.site-lite dialog.medal-dialog::backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.site-lite .obs-notfound-code {
+  background: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #e6c98f;
+}
+
+/* =====================================================================
+   18. MOVIMENTO REDUZIDO
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .obs-hero-copy,
+  .obs-instrument {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .obs-hero-stars i,
+  .obs-dial-orbit,
+  .obs-medal-float {
+    animation: none !important;
+  }
+
+  .sky-constellation path {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .medal-star-label {
+    transition: none !important;
+  }
+
+  .project-card:hover,
+  .area-list li:hover,
+  .source-list a:hover {
+    transform: none !important;
+  }
+
+  dialog.medal-dialog[open] {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
+   19. LAYOUT RESPONSIVO GERAL
+   ===================================================================== */
+@media (max-width: 980px) {
+  .obs-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .obs-instrument {
+    order: -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .hero,
+  .obs-hero {
+    min-height: 0;
+    padding-top: clamp(2.6rem, 6vw, 3.6rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .obs-head h2,
+  .obs-head .sky-gallery-title {
+    font-size: clamp(1.65rem, 6vw, 2.2rem);
+  }
+
+  .obs-figure {
+    font-size: 2.6rem;
+    opacity: 0.7;
+  }
+
+  .medal-dialog-content {
+    padding: 2.2rem 1.3rem 1.6rem;
+  }
+
+  .sky-frame {
+    box-shadow:
+      0 0 0 6px #0a1524,
+      0 0 0 7px rgba(220, 187, 121, 0.4),
+      0 0 0 13px #060d18,
+      0 30px 60px -30px rgba(0, 0, 0, 0.95);
+  }
+}
+
+@media (max-width: 420px) {
+  .obs-dial-core strong {
+    font-size: 2rem;
+  }
+
+  .medallion {
+    --size: 62px;
+  }
+}
+
+/* =====================================================================
+   20. PÁGINA DE CONQUISTAS — SALÃO DE PREMIAÇÕES
+   Parede frontal de molduras: a cronologia vive nos letreiros de sala
+   (.year-heading) e nos selos de ano, nunca em uma linha do tempo com
+   pontos. Cada registro é uma obra emoldurada com placa de parede.
+   ===================================================================== */
+
+/* Abertura: rótulo de sala e legenda de parede (valores derivados dos
+   11 registros publicados: 8 medalhas, 2 distintões, 1 pendente). */
+.catalog-kicker {
+  margin-bottom: 1.15rem;
+  color: var(--obs-blueprint);
+}
+
+.catalog-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1.1rem;
+  margin: 2.4rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 1px solid rgba(220, 187, 121, 0.24);
+}
+
+.catalog-legend li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0 2.1rem;
+  border-left: 1px solid rgba(247, 243, 234, 0.14);
+}
+
+.catalog-legend li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.legend-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--obs-blueprint);
+}
+
+.legend-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #f3e7cf;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filtros: índice de sala — abas retas em vez de pílulas. */
+.filters {
+  background: rgba(6, 13, 24, 0.97);
+  border-top: 1px solid rgba(220, 187, 121, 0.16);
+  border-bottom: 1px solid rgba(220, 187, 121, 0.3);
+  padding: 1.15rem 0 1.1rem;
+}
+
+.filter-btn {
+  border-radius: 3px;
+  border-color: rgba(247, 243, 234, 0.2);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.44rem 0.9rem;
+  transition: border-color var(--speed, 200ms), color var(--speed, 200ms),
+    background var(--speed, 200ms);
+}
+
+/* Abas de índice: o hover não pode reescrever a cor do estado ativo
+   (fundo dourado com texto escuro precisa de contraste AA). */
+.filter-btn:not([aria-pressed="true"]):hover {
+  border-color: rgba(220, 187, 121, 0.55);
+  color: #f3e7cf;
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid #e6c98f;
+  outline-offset: 2px;
+}
+
+/* Parede: sem trilha vertical, em grade de duas colunas. */
+.timeline {
+  padding: clamp(2.8rem, 5vw, 4.2rem) 0 clamp(3.6rem, 6vw, 5rem);
+}
+
+.timeline-list::before {
+  content: none;
+}
+
+.year-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: clamp(3.2rem, 6vw, 4.6rem);
+}
+
+/* Letreiro de sala: numeral grande + filete que atravessa a parede. */
+.year-heading {
+  grid-column: 1 / -1;
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.85rem;
+  font-size: clamp(2.2rem, 4.6vw, 3.1rem);
+  letter-spacing: -0.035em;
+}
+
+.achievement {
+  display: block;
+  margin: 0;
+}
+
+/* Cartão-moldura: filete duplo dourado (borda + anéis internos).
+   Fluxo em bloco: os espaçamentos entre etiqueta, título, meta e
+   parágrafos já vêm calibrados no style.css base. */
+.achievement-card {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 1.5rem 1.6rem 1.55rem;
+  border: 1px solid rgba(220, 187, 121, 0.5);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 42%),
+    var(--obs-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 3px rgba(5, 11, 22, 0.6),
+    inset 0 0 0 4px rgba(220, 187, 121, 0.24),
+    0 26px 54px -36px rgba(0, 0, 0, 0.95);
+  /* Revelação em rolagem (script.js): fundo/desenfoque suaves; a
+     transição de hover (transform/borda/sombra) permanece rápida. */
+  transition:
+    opacity 760ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 760ms ease,
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 360ms ease,
+    box-shadow 420ms ease,
+    background 360ms ease;
+}
+
+/* Selo de ano pinado no alto da placa. */
+.achievement-card .medallion {
+  --size: 62px;
+  margin: 0 0 0.9rem;
+}
+
+.achievement-card h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Pendência: o registro mantém o tratamento de seção 8 — filete
+   tracejado azul e textura de listras — para ler como provisório. */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Seletor com a mesma especificidade do tilt global (style.css) para
+     que os anéis dourados da moldura sobrevivam ao hover. */
+  .achievement-card:hover,
+  .achievement-card.interactive-tilt:hover {
+    border-color: rgba(220, 187, 121, 0.85);
+    box-shadow:
+      inset 0 0 0 3px rgba(5, 11, 22, 0.6),
+      inset 0 0 0 4px rgba(220, 187, 121, 0.45),
+      0 34px 60px -34px rgba(0, 0, 0, 0.95);
+  }
+}
+
+.achievement-card:focus-within {
+  outline: 2px solid #e6c98f;
+  outline-offset: 3px;
+}
+
+/* Etiquetas de resultado: carimbo recortado com tom claro da medalha
+   (contraste AA sobre a superfície escura; a cor continua codificando
+   ouro, prata, bronze, honra e pendência). */
+.achievement-card .medal-tag {
+  justify-self: start;
+  border: 1px solid rgba(247, 243, 234, 0.28);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #e7ecf3;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.62rem;
+}
+
+.achievement-card .medal-tag::before {
+  box-shadow: none;
+}
+
+.achievement-card .medal-ouro {
+  border-color: rgba(220, 187, 121, 0.55);
+  background: rgba(184, 145, 74, 0.14);
+  color: #f0d9a6;
+}
+
+.achievement-card .medal-prata {
+  border-color: rgba(195, 207, 222, 0.5);
+  background: rgba(142, 153, 166, 0.16);
+  color: #dde5ee;
+}
+
+.achievement-card .medal-bronze {
+  border-color: rgba(190, 132, 92, 0.55);
+  background: rgba(163, 103, 59, 0.16);
+  color: #eec4a4;
+}
+
+.achievement-card .medal-honra {
+  border-color: rgba(91, 122, 153, 0.6);
+  background: rgba(91, 122, 153, 0.18);
+  color: #c6d9ee;
+}
+
+.achievement-card .medal-pendente {
+  border-style: dashed;
+  border-color: rgba(126, 168, 212, 0.6);
+  background: rgba(126, 168, 212, 0.12);
+  color: #cfe0f2;
+}
+
+/* O marcador★ da tag de resultado é substituído por losango nestas
+   páginas: a identidade do salão não usa motivos de estrela. */
+.achievement-card .resultado-tag::before,
+.journey-dialog .resultado-tag::before {
+  content: "◆";
+  font-size: 0.6em;
+}
+
+.achievement-card .resultado-tag {
+  justify-self: start;
+  border-radius: 3px;
+  background: rgba(184, 145, 74, 0.14);
+  color: #f0d9a6;
+}
+
+@media (max-width: 860px) {
+  .year-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .year-heading {
+    margin-left: 0;
+  }
+
+  .achievement-card {
+    margin-left: 0;
+    padding: 1.3rem 1.25rem 1.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .catalog-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .catalog-legend li {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+/* =====================================================================
+   21. PÁGINA TRAJETÓRIA — CADERNO DE CAMPO
+   Folhas de papel creme sobre o céu da noite: margem com o ano, pauta
+   sutil, carimbos e um selo de ex libris na capa. Sem trilha luminosa,
+   sem nós e sem linha do tempo — a ordem é a paginação do caderno.
+   ===================================================================== */
+
+.trajectory {
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(220, 187, 121, 0.14), transparent 58%),
+    linear-gradient(180deg, #060d1a 0%, #081426 45%, #050b16 100%);
+}
+
+/* O pontilhado de estrelas do fundo dá lugar a um brilho de tinta.
+   background-size/repeat herdados do ::base precisam ser zerados para
+   o gradiente não se repetir em ladrilho. */
+.trajectory::before {
+  background-image: radial-gradient(
+    ellipse 72% 42% at 50% 0%,
+    rgba(220, 187, 121, 0.16),
+    transparent 72%
+  );
+  background-size: auto;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+/* Capa do caderno. */
+.journey-summary {
+  background:
+    linear-gradient(155deg, rgba(220, 187, 121, 0.14), rgba(255, 255, 255, 0.03) 55%),
+    #0a1728;
+  border-color: rgba(220, 187, 121, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(5, 11, 22, 0.85),
+    inset 0 0 0 2px rgba(220, 187, 121, 0.22),
+    0 24px 50px -34px rgba(0, 0, 0, 0.9);
+}
+
+/* Selo de ex libris (iniciais) no lugar do ornamento ✳ — marca d'água
+   fraca no canto inferior direito, para não competir com a legenda. */
+.journey-summary-decoration {
+  right: -1.75rem;
+  bottom: -2.25rem;
+  width: 7.5rem;
+  height: 7.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 187, 121, 0.26);
+  background: none;
+  box-shadow:
+    inset 0 0 0 5px rgba(220, 187, 121, 0.04),
+    inset 0 0 0 6px rgba(220, 187, 121, 0.18);
+  color: rgba(220, 187, 121, 0.5);
+  font: 700 0.82rem/1 var(--font-body);
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  opacity: 0.85;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Cabeçalho de sumário. */
+.journey-timeline-heading {
+  max-width: 62rem;
+  margin: 0 auto 1.6rem;
+  border-bottom-color: rgba(220, 187, 121, 0.32);
+  color: rgba(240, 233, 220, 0.92);
+}
+
+.journey-list {
+  max-width: 62rem;
+  margin: 0 auto;
+  gap: clamp(1.4rem, 2.6vw, 2.1rem);
+}
+
+/* Folha do caderno: papel com pauta, margem e sombra de mesa. */
+.journey-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+  background-color: #f4efe4;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 31px,
+    rgba(21, 33, 53, 0.05) 31px 32px
+  );
+  border: 1px solid rgba(21, 33, 53, 0.16);
+  border-radius: 3px;
+  box-shadow: 0 34px 60px -42px rgba(0, 0, 0, 0.95);
+  transition:
+    opacity 820ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 900ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 820ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    translate 320ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 320ms ease;
+}
+
+/* Margem do folio: filete vertical + ano em tinta. */
+.journey-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 1.75rem 1.15rem 1.6rem 1.4rem;
+  border-right: 1px solid rgba(21, 33, 53, 0.18);
+  background: linear-gradient(90deg, rgba(184, 145, 74, 0.16), rgba(184, 145, 74, 0.02));
+  text-align: right;
+}
+
+.journey-year > span {
+  color: #16283f;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.journey-year small {
+  max-width: 7.5rem;
+  color: #5c6675;
+  font-size: 0.7rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+/* Conteúdo do folio: todo em tinta sobre papel. */
+.journey-card.trajectory-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.7rem 1.8rem 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #1b2a3f;
+  transition: none;
+}
+
+.journey-card.trajectory-card::before {
+  left: 1.8rem;
+  background: linear-gradient(90deg, #a97f37, transparent);
+}
+
+.journey-card.trajectory-card:focus-visible {
+  outline: none;
+}
+
+/* O folio inteiro já reage no hover (.journey-item); o botão interno
+   não deve erguer/sombrear por cima do papel. */
+.journey-card.trajectory-card:hover,
+.journey-card.trajectory-card:focus-visible {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+  background: none;
+}
+
+.journey-card .journey-card-kicker {
+  color: #7a5620;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+
+.journey-card .journey-card-index {
+  color: rgba(21, 33, 53, 0.42);
+  font-size: 1.15rem;
+}
+
+.journey-card .journey-card-title {
+  color: #152135;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.journey-card .journey-card-copy {
+  max-width: 62ch;
+  color: #404d61;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Carimbos das etiquetas de resultado. */
+.journey-card .journey-tag {
+  min-height: 26px;
+  border: 1px solid rgba(21, 33, 53, 0.24);
+  border-radius: 3px;
+  background: rgba(21, 33, 53, 0.05);
+  color: #33405a;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.journey-card .journey-tag-gold {
+  border-color: rgba(138, 100, 41, 0.5);
+  background: rgba(184, 145, 74, 0.16);
+  color: #6d4d18;
+}
+
+.journey-card .journey-tag-silver {
+  border-color: rgba(93, 106, 121, 0.5);
+  background: rgba(142, 153, 166, 0.16);
+  color: #4a5563;
+}
+
+.journey-card .journey-tag-bronze {
+  border-color: rgba(109, 64, 35, 0.5);
+  background: rgba(163, 103, 59, 0.16);
+  color: #6d4023;
+}
+
+.journey-card .journey-card-footer {
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(21, 33, 53, 0.14);
+  color: #7a5620;
+  font-size: 0.75rem;
+}
+
+.journey-card .journey-card-footer span:last-child {
+  transition: translate 300ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journey-item:hover {
+    translate: 0 -4px;
+    box-shadow: 0 46px 72px -40px rgba(0, 0, 0, 0.95);
+  }
+
+  .journey-item:hover .journey-card-footer span:last-child {
+    translate: 4px -4px;
+  }
+}
+
+.journey-item:focus-within {
+  outline: 2px solid #d9b671;
+  outline-offset: 3px;
+}
+
+/* Capítulo atual: margem mais densa e índice gravado. */
+.journey-item-current {
+  border-color: rgba(138, 100, 41, 0.55);
+}
+
+.journey-item-current .journey-year {
+  background: linear-gradient(90deg, rgba(184, 145, 74, 0.34), rgba(184, 145, 74, 0.06));
+}
+
+.journey-item-current .journey-year > span {
+  color: #5a3f10;
+  text-shadow: none;
+}
+
+.journey-item-current .journey-card-index {
+  color: #8a6429;
+  font-weight: 700;
+}
+
+.journey-item-current .journey-card.trajectory-card {
+  background: linear-gradient(135deg, rgba(184, 145, 74, 0.1), rgba(255, 255, 255, 0));
+}
+
+/* Encerramento: filete e losango (sem✦). */
+.journey-closing {
+  max-width: 62rem;
+  margin: 2.4rem auto 0;
+  border-top-color: rgba(220, 187, 121, 0.35);
+}
+
+.journey-closing-mark {
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 1px solid rgba(220, 187, 121, 0.85);
+  transform: rotate(45deg);
+  justify-self: center;
+}
+
+@media (max-width: 760px) {
+  .journey-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-year {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 1.15rem 1.25rem 0.9rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(21, 33, 53, 0.16);
+    background: linear-gradient(180deg, rgba(184, 145, 74, 0.16), rgba(184, 145, 74, 0.03));
+    text-align: left;
+  }
+
+  .journey-year small {
+    max-width: none;
+    font-size: 0.68rem;
+  }
+
+  .journey-card.trajectory-card {
+    gap: 0.62rem;
+    padding: 1.2rem 1.3rem 1.35rem;
+  }
+
+  .journey-card.trajectory-card::before {
+    left: 1.3rem;
+  }
+
+  .journey-card .journey-card-title {
+    font-size: 1.24rem;
+  }
+
+  .journey-card .journey-card-copy {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+}
+
+/* Modo Lite: papel sem pauta e sem elevação — o conteúdo permanece. */
+html.site-lite .journey-item {
+  background-image: none !important;
+  translate: none !important;
+}
+
+html.site-lite .journey-item:hover {
+  translate: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-item {
+    transition: none !important;
+    translate: none !important;
+  }
+
+  .journey-item:hover,
+  .journey-item:hover .journey-card-footer span:last-child {
+    translate: none;
+  }
+}
+
+/* =====================================================================
+   22. POLIMENTO DE INTERAÇÃO — padrões avaliados na referência
+   (Cabra da Peste Studios) e adaptados à linguagem do observatório:
+   cabeçalho com fundo ao rolar, faixa de dados em rolagem, avisos
+   rápidos (toast), estrela cadente surpresa e aviso sem JavaScript.
+   ===================================================================== */
+
+/* ---------- 22.1 Cabeçalho: ganha fundo sólido ao rolar ---------- */
+.site-header {
+  transition:
+    background-color var(--obs-speed) ease,
+    border-color var(--obs-speed) ease,
+    box-shadow var(--obs-speed) ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(5, 11, 22, 0.97);
+  border-bottom-color: rgba(220, 187, 121, 0.32);
+  box-shadow: 0 18px 44px -30px rgba(0, 0, 0, 0.95);
+}
+
+/* ---------- 22.2 Faixa de dados (ticker) ---------- */
+/* Banda fina entre o hero e a galeria: números reais do catálogo em
+   caixa alta, com loop contínuo (pausa ao passar o mouse/foco). O
+   segundo grupo duplica a lista para o loop ficar invisível. */
+.obs-ticker {
+  position: relative;
+  border-top: 1px solid var(--obs-hairline);
+  border-bottom: 1px solid var(--obs-hairline);
+  background: rgba(8, 17, 31, 0.72);
+  overflow: hidden;
+}
+
+.obs-ticker-viewport {
+  overflow: hidden;
+}
+
+.obs-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: obs-ticker-rolar 56s linear infinite;
+}
+
+.obs-ticker:hover .obs-ticker-track {
+  animation-play-state: paused;
+}
+
+.obs-ticker-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  padding: 0.85rem clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.obs-ticker-item {
+  font: 700 0.72rem/1.4 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 223, 168, 0.86);
+  white-space: nowrap;
+}
+
+.obs-ticker-sep {
+  color: var(--obs-blueprint-dim);
+  font-size: 0.6rem;
+}
+
+@keyframes obs-ticker-rolar {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 22.3 Faixa estática: Lite e movimento reduzido ---------- */
+/* Sem animação, a faixa quebra em linhas centralizadas e some a cópia
+   duplicada usada apenas pelo loop. */
+html.site-lite .obs-ticker-track,
+html.site-lite .obs-ticker-group {
+  animation: none !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+html.site-lite .obs-ticker-track {
+  width: 100%;
+}
+
+html.site-lite .obs-ticker-group {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html.site-lite .obs-ticker-group[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-ticker-track,
+  .obs-ticker-group {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .obs-ticker-track {
+    width: 100%;
+  }
+
+  .obs-ticker-group {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .obs-ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ---------- 22.4 Aviso rápido (toast) ---------- */
+/* Camada visual pura (aria-hidden): a leitura acessível continua com
+   os status já existentes na página — no catálogo, o filtro tem seu
+   próprio role="status" e anuncia uma única vez. */
+.obs-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 300;
+  transform: translate(-50%, 14px);
+  max-width: min(34rem, calc(100% - 2rem));
+  padding: 0.72rem 1.15rem;
+  border: 1px solid var(--obs-hairline);
+  border-radius: 999px;
+  background: rgba(8, 17, 31, 0.96);
+  color: var(--cream);
+  font: 600 0.8rem/1.45 var(--font-body);
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: var(--obs-shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--obs-speed) ease,
+    transform var(--obs-speed) ease;
+}
+
+.obs-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+html.site-lite .obs-toast {
+  box-shadow: none;
+}
+
+/* ---------- 22.5 Estrela cadente (surpresa de teclado) ---------- */
+/* Discreta, nunca no caminho do visitante; some sozinha. A animação em
+   si é feita via Web Animations API em script.js (com guarda de
+   movimento reduzido e Modo Lite). */
+.obs-shooting-star {
+  position: fixed;
+  top: var(--star-top, 16vh);
+  left: -8rem;
+  width: 7rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(244, 223, 168, 0.95));
+  box-shadow: 0 0 14px rgba(244, 223, 168, 0.7);
+  pointer-events: none;
+  z-index: 250;
+  opacity: 0;
+}
+
+/* ---------- 22.6 Aviso sem JavaScript ---------- */
+/* Renderizado apenas quando o JS está desligado: aponta onde os
+   detalhes das estrelas continuam disponíveis. */
+.sky-noscript {
+  margin: 1.6rem 0 0;
+  padding: 0.95rem 1.2rem;
+  max-width: 52ch;
+  border: 1px dashed var(--obs-hairline);
+  border-radius: var(--obs-radius);
+  background: rgba(8, 17, 31, 0.72);
+  color: rgba(247, 243, 234, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.sky-noscript a {
+  color: var(--obs-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

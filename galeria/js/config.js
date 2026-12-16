@@ -28,15 +28,15 @@ const PINTURAS_PT = [
     tema: "Conquistas acadêmicas",
     implementada: true,
     imagem:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "../assets/noite-estrelada.jpg",
     largura: 2.6,
     altura: 2.08,
     corLuz: 0xffe3b0,
     intensidadeLuz: 26,
     creditoImagem:
-      "Reprodução digital: Google Art Project, via Wikimedia Commons. Obra em domínio público.",
+      "Reprodução digital: Wikimedia Commons. Obra em domínio público.",
     fonteImagem:
-      "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg",
     linkSaibaMais: "../conquistas/",
     linkSaibaMaisTexto: "Ver a trajetória completa de conquistas",
     textoIntro:
@@ -167,7 +167,7 @@ const PINTURAS_PT = [
 const TRADUCOES_PINTURAS_EN = {
   "A Noite Estrelada": "The Starry Night",
   "Conquistas acadêmicas": "Academic achievements",
-  "Reprodução digital: Google Art Project, via Wikimedia Commons. Obra em domínio público.": "Digital reproduction: Google Art Project, via Wikimedia Commons. Public-domain artwork.",
+  "Reprodução digital: Wikimedia Commons. Obra em domínio público.": "Digital reproduction: Wikimedia Commons. Public-domain artwork.",
   "Ver a trajetória completa de conquistas": "View the complete achievements journey",
   "Pintada em 1889, A Noite Estrelada transforma a paisagem noturna em um céu cheio de movimento. Nesta galeria, a obra abre a exposição dedicada à persistência, à curiosidade e ao percurso de aprendizagem.": "Painted in 1889, The Starry Night transforms the night landscape into a sky full of movement. In this gallery, the work opens an exhibition devoted to persistence, curiosity, and the journey of learning.",
   "Vincent van Gogh realizou a pintura durante sua estadia em Saint-Rémy-de-Provence, no sul da França. A composição não é uma cópia literal de uma vista: combina observação, memória e interpretação artística para construir um céu intensamente expressivo.": "Vincent van Gogh created the painting during his stay in Saint-Rémy-de-Provence, in southern France. The composition is not a literal copy of a view: it combines observation, memory, and artistic interpretation to create an intensely expressive sky.",

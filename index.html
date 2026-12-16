@@ -6,6 +6,8 @@
 <title>Marcos David Alves Garcia | Portfólio Acadêmico e Medalhas de Olimpíadas</title>
 <script src="site-settings.js"></script>
 <meta name="description" content="Portfólio acadêmico de Marcos David Alves Garcia: medalhas em Geopolítica, Biologia, Geoinformação e Matemática, além de distinções, projetos e trajetória artística.">
+<meta name="theme-color" content="#081322">
+<meta name="color-scheme" content="dark">
 
 <link rel="canonical" href="https://davidgarcia15.github.io/marcosdavidalvesgarcia.github.io./">
 
@@ -27,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="redesign.css">
 
 <script type="application/ld+json">
 {
@@ -39,7 +42,6 @@
     "name": "Marcos David Alves Garcia",
     "description": "Estudante brasileiro do Ensino Médio, participante de olimpíadas acadêmicas em Geopolítica, Biologia, Geoinformação e Matemática, com interesse em História, Geografia e tecnologia.",
     "url": "https://davidgarcia15.github.io/marcosdavidalvesgarcia.github.io./",
-    "sameAs": ["https://www.linkedin.com/in/marcos-david-alves-garcia-293692455/", "https://github.com/DavidGarcia15"],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Petrolina",
@@ -87,90 +89,298 @@
 
 <main id="conteudo">
 
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <p class="eyebrow-plain">Portfólio acadêmico</p>
-      <h1>Marcos David Alves Garcia</h1>
-      <p class="hero-tagline">Estudante, entusiasta do conhecimento, futuro professor de História e Geografia</p>
-      <p class="hero-text">
-        Sou estudante do Ensino Médio e, nos últimos anos, venho participando de olimpíadas e
-        desafios acadêmicos em áreas como Geopolítica, Biologia, Geoinformação e Matemática —
-        experiências que foram ampliando minha visão de mundo a cada edição. Entre meus interesses, História e
-        Geografia ocupam um lugar especial: é a área em que pretendo seguir como professor. Mas
-        também gosto de explorar a Matemática, as Ciências e a Tecnologia, sempre em busca de
-        novos desafios. Este portfólio reúne um pouco dessa trajetória.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="conquistas/">Ver conquistas</a>
-        <a class="btn btn-ghost" href="sobre/">Sobre mim</a>
-        <a class="btn btn-ghost" href="projetos/">Conhecer projetos</a>
-        <a class="btn btn-ghost" href="galeria/">Explorar o Museu-biblioteca 3D</a>
+  <!-- ============================================================
+       HERO — "Observatório": fundo estrelado em camadas, grade
+       cartográfica, linhas de constelação e composição de medalhas.
+       ============================================================ -->
+  <section class="hero obs-hero" aria-labelledby="hero-titulo">
+    <div class="obs-hero-glow" aria-hidden="true"></div>
+    <div class="obs-hero-grid" aria-hidden="true"></div>
+    <div class="obs-hero-stars" aria-hidden="true">
+      <i style="--x:7%;--y:18%;--s:2px;--d:6.5s;--a:-1s"></i>
+      <i style="--x:14%;--y:64%;--s:3px;--d:8.2s;--a:-3s;--c:#bcd5f0"></i>
+      <i style="--x:22%;--y:34%;--s:2px;--d:5.4s;--a:-2s"></i>
+      <i style="--x:31%;--y:12%;--s:2px;--d:7.1s;--a:-5s;--c:#ffe5a8"></i>
+      <i style="--x:38%;--y:78%;--s:2px;--d:9s;--a:-4s"></i>
+      <i style="--x:46%;--y:46%;--s:3px;--d:6.2s;--a:-6s;--c:#bcd5f0"></i>
+      <i style="--x:55%;--y:22%;--s:2px;--d:7.7s;--a:-2.5s"></i>
+      <i style="--x:61%;--y:70%;--s:2px;--d:5.9s;--a:-7s;--c:#ffe5a8"></i>
+      <i style="--x:69%;--y:38%;--s:3px;--d:8.6s;--a:-1.5s"></i>
+      <i style="--x:76%;--y:14%;--s:2px;--d:6.8s;--a:-4.5s;--c:#bcd5f0"></i>
+      <i style="--x:83%;--y:58%;--s:2px;--d:7.4s;--a:-3.5s"></i>
+      <i style="--x:91%;--y:26%;--s:3px;--d:9.4s;--a:-8s;--c:#ffe5a8"></i>
+      <i style="--x:88%;--y:82%;--s:2px;--d:5.6s;--a:-2s"></i>
+      <i style="--x:4%;--y:44%;--s:2px;--d:8.8s;--a:-6.5s"></i>
+      <i style="--x:66%;--y:6%;--s:2px;--d:6.1s;--a:-5.5s;--c:#bcd5f0"></i>
+      <i style="--x:27%;--y:90%;--s:2px;--d:7.9s;--a:-3s"></i>
+    </div>
+
+    <svg class="obs-hero-constellation" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path class="obs-line" d="M120 150 L340 96 L560 176 L790 120 L1010 208"/>
+      <path class="obs-line" d="M340 96 L418 300 L232 402"/>
+      <path class="obs-line" d="M560 176 L700 340 L900 430"/>
+      <path class="obs-line" d="M418 300 L700 340"/>
+      <path class="obs-line" d="M232 402 L470 546"/>
+      <path class="obs-line" d="M700 340 L470 546"/>
+      <path class="obs-line" d="M1010 208 L1120 470 L900 430"/>
+      <circle class="obs-node-ring" cx="120" cy="150" r="7"/>
+      <circle class="obs-node" cx="120" cy="150" r="2.6"/>
+      <circle class="obs-node-ring" cx="340" cy="96" r="7"/>
+      <circle class="obs-node" cx="340" cy="96" r="2.6"/>
+      <circle class="obs-node-ring" cx="560" cy="176" r="7"/>
+      <circle class="obs-node" cx="560" cy="176" r="2.6"/>
+      <circle class="obs-node-ring" cx="790" cy="120" r="7"/>
+      <circle class="obs-node" cx="790" cy="120" r="2.6"/>
+      <circle class="obs-node-ring" cx="1010" cy="208" r="7"/>
+      <circle class="obs-node" cx="1010" cy="208" r="2.6"/>
+      <circle class="obs-node-ring" cx="418" cy="300" r="7"/>
+      <circle class="obs-node" cx="418" cy="300" r="2.6"/>
+      <circle class="obs-node-ring" cx="700" cy="340" r="7"/>
+      <circle class="obs-node" cx="700" cy="340" r="2.6"/>
+      <circle class="obs-node-ring" cx="232" cy="402" r="7"/>
+      <circle class="obs-node" cx="232" cy="402" r="2.6"/>
+      <circle class="obs-node-ring" cx="900" cy="430" r="7"/>
+      <circle class="obs-node" cx="900" cy="430" r="2.6"/>
+      <circle class="obs-node-ring" cx="470" cy="546" r="7"/>
+      <circle class="obs-node" cx="470" cy="546" r="2.6"/>
+      <circle class="obs-node-ring" cx="1120" cy="470" r="7"/>
+      <circle class="obs-node" cx="1120" cy="470" r="2.6"/>
+    </svg>
+
+    <div class="wrap obs-hero-inner">
+      <div class="obs-hero-copy">
+        <p class="obs-hero-kicker">Observatório acadêmico · Petrolina, PE</p>
+        <h1 id="hero-titulo">Marcos David <span>Alves Garcia</span></h1>
+        <p class="obs-hero-role">Estudante do Ensino Médio · Entusiasta do conhecimento · Futuro professor de História e Geografia</p>
+        <p class="obs-hero-text">
+          Venho participando de olimpíadas e desafios acadêmicos em áreas como Geopolítica,
+          Biologia, Geoinformação e Matemática — experiências que foram ampliando minha visão
+          de mundo a cada edição. Entre meus interesses, História e Geografia ocupam um lugar
+          especial: é a área em que pretendo seguir como professor. Também gosto de explorar a
+          Matemática, as Ciências e a Tecnologia, sempre em busca de novos desafios. Este
+          portfólio reúne um pouco dessa trajetória.
+        </p>
+        <div class="obs-hero-actions">
+          <a class="btn btn-primary" href="conquistas/">Ver conquistas</a>
+          <a class="btn btn-ghost" href="trajetoria/">Minha trajetória</a>
+          <a class="btn btn-ghost" href="projetos/">Conhecer projetos</a>
+          <a class="btn btn-ghost" href="galeria/">Explorar o Museu-biblioteca 3D</a>
+        </div>
+      </div>
+
+      <!-- Composição de medalhas: astrolábio com os resultados mais recentes -->
+      <div class="obs-instrument" aria-hidden="false">
+        <div class="obs-dial" role="group" aria-label="Três medalhas mais recentes e total de registros">
+          <span class="obs-dial-ring r1"></span>
+          <span class="obs-dial-ring r2"></span>
+          <span class="obs-dial-ring r3"></span>
+          <span class="obs-dial-ticks"></span>
+          <span class="obs-dial-orbit"></span>
+
+          <div class="obs-dial-core">
+            <strong>11</strong>
+            <span>registros · 2015 — 2026</span>
+          </div>
+
+          <div class="obs-medal-orbit">
+            <figure class="obs-medal-float m1">
+              <span class="medallion medallion-ouro" aria-hidden="true">Ouro</span>
+              <figcaption>TNBio 2026</figcaption>
+            </figure>
+            <figure class="obs-medal-float m2">
+              <span class="medallion medallion-prata" aria-hidden="true">Prata</span>
+              <figcaption>OBGP 2026</figcaption>
+            </figure>
+            <figure class="obs-medal-float m3">
+              <span class="medallion medallion-bronze" aria-hidden="true">Bronze</span>
+              <figcaption>OL 2026</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+       FAIXA DE DADOS — registro contínuo com números reais do
+       catálogo (8 medalhas + 2 menções honrosas + 1º lugar + 3 etapas/participações = 14 registros). O segundo grupo é a cópia
+       visual do loop infinito e fica oculto para leitores de tela.
+       ============================================================ -->
+  <div class="obs-ticker">
+    <div class="obs-ticker-viewport">
+      <div class="obs-ticker-track">
+        <div class="obs-ticker-group">
+          <span class="obs-ticker-item">14 registros · 2015 — 2026</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+          <span class="obs-ticker-item">8 medalhas</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+          <span class="obs-ticker-item">2 menções honrosas · OBMEP 2025 e 2026</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+          <span class="obs-ticker-item">1º lugar · ExpressArte 2015</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+          <span class="obs-ticker-item">OBMEP 2026 · Menção Honrosa Nacional</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+          <span class="obs-ticker-item">Geopolítica · Biologia · Geoinformação · Matemática · Literatura</span>
+          <span class="obs-ticker-sep" aria-hidden="true">✦</span>
+        </div>
+        <div class="obs-ticker-group" aria-hidden="true">
+          <span class="obs-ticker-item">14 registros · 2015 — 2026</span>
+          <span class="obs-ticker-sep">✦</span>
+          <span class="obs-ticker-item">8 medalhas</span>
+          <span class="obs-ticker-sep">✦</span>
+          <span class="obs-ticker-item">2 menções honrosas · OBMEP 2025 e 2026</span>
+          <span class="obs-ticker-sep">✦</span>
+          <span class="obs-ticker-item">1º lugar · ExpressArte 2015</span>
+          <span class="obs-ticker-sep">✦</span>
+          <span class="obs-ticker-item">OBMEP 2026 · Menção Honrosa Nacional</span>
+          <span class="obs-ticker-sep">✦</span>
+          <span class="obs-ticker-item">Geopolítica · Biologia · Geoinformação · Matemática · Literatura</span>
+          <span class="obs-ticker-sep">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!--
     "Um céu de conquistas": A Noite Estrelada (Vincent van Gogh, 1889) em
-    suas proporções originais, com os registros de conquistas posicionados sobre a
-    pintura. Imagem em domínio público — ver crédito abaixo do quadro.
+    suas proporções originais, com os 14 registros de conquistas posicionados
+    sobre a pintura e ligados por linhas de constelação. Imagem em domínio
+    público — ver crédito abaixo do quadro.
   -->
   <section class="sky-gallery" id="um-ceu-de-conquistas" aria-labelledby="sky-gallery-title">
     <div class="wrap">
-      <p class="section-label">Um céu de conquistas</p>
-      <h2 id="sky-gallery-title" class="sky-gallery-title">Cada conquista é uma estrela na minha trajetória</h2>
-      <p class="section-intro">Toque ou selecione cada ponto de luz sobre a pintura para conhecer uma conquista ou distinção da trajetória.</p>
+      <header class="obs-head">
+        <div class="obs-head-top">
+          <span class="obs-head-index">II</span>
+          <span class="obs-head-rule"></span>
+          <span class="section-label">Um céu de conquistas</span>
+          <span class="obs-head-rule"></span>
+        </div>
+        <h2 id="sky-gallery-title" class="sky-gallery-title">Cada conquista é uma estrela na minha trajetória</h2>
+        <p class="section-intro">Toque ou selecione cada ponto de luz sobre a pintura para conhecer uma conquista ou distinção da trajetória. As linhas ligam momentos que se conectam entre si.</p>
+      </header>
     </div>
 
     <div class="sky-frame-wrap wrap">
-      <div class="sky-frame">
+      <!-- inert: sem JS, as estrelas ficam visíveis mas fora do foco do
+           teclado e da árvore de acessibilidade (os detalhes vivem nos
+           <template>, que exigem JS). script.js remove o atributo. -->
+      <div class="sky-frame" inert>
         <div class="sky-twinkles" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <button type="button" class="medal-star" style="--x:50%;--y:12%;--i:0" data-template="medal-tnbio-2026">
+        <svg class="sky-constellation" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path style="--i:0" d="M18 20 L50 12"/>
+          <path style="--i:1" d="M50 12 L80 18"/>
+          <path style="--i:2" d="M18 20 L34 34"/>
+          <path style="--i:3" d="M34 34 L12 48"/>
+          <path style="--i:4" d="M34 34 L50 58"/>
+          <path style="--i:5" d="M50 12 L66 36"/>
+          <path style="--i:6" d="M66 36 L80 18"/>
+          <path style="--i:7" d="M66 36 L88 50"/>
+          <path style="--i:8" d="M50 58 L66 36"/>
+          <path style="--i:9" d="M50 58 L28 70"/>
+          <path style="--i:10" d="M12 48 L28 70"/>
+          <path style="--i:11" d="M66 36 L74 66"/>
+          <path style="--i:12" d="M74 66 L88 50"/>
+          <path style="--i:13" d="M28 70 L30 86"/>
+          <path style="--i:14" d="M74 66 L50 58"/>
+          <path style="--i:15" d="M28 70 L48 78"/>
+          <path style="--i:16" d="M48 78 L88 82"/>
+          <path style="--i:17" d="M12 84 L30 86"/>
+          <path style="--i:18" d="M74 66 L88 82"/>
+        </svg>
+
+        <button type="button" class="medal-star" style="--x:50%;--y:12%;--i:0" data-template="medal-tnbio-2026" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-ouro"></span>
+          <span class="medal-star-label">TNBio · Ouro</span>
           <span class="sr-only">Medalha de ouro — Torneio Nacional de Biologia, 2026</span>
         </button>
-        <button type="button" class="medal-star" style="--x:28%;--y:70%;--i:8" data-template="medal-ol-2026">
-          <span class="medal-star-dot medal-star-bronze"></span>
-          <span class="sr-only">Medalha de bronze — 16ª Olimpíada de Literatura, 2026 · 299º lugar · 884 pontos</span>
-        </button>
-        <button type="button" class="medal-star" style="--x:18%;--y:20%;--i:1" data-template="medal-obgp-2026">
+        <button type="button" class="medal-star" style="--x:18%;--y:20%;--i:1" data-template="medal-obgp-2026" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-prata"></span>
+          <span class="medal-star-label">OBGP · Prata</span>
           <span class="sr-only">Medalha de prata — Olimpíada Brasileira de Geopolítica, 2026</span>
         </button>
-        <button type="button" class="medal-star" style="--x:80%;--y:18%;--i:2" data-template="medal-obge-2025">
+        <button type="button" class="medal-star" style="--x:80%;--y:18%;--i:2" data-template="medal-obge-2025" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-prata"></span>
+          <span class="medal-star-label">OBGE · Prata</span>
           <span class="sr-only">Medalha de prata — Olimpíada Brasileira de Geoinformação, 2025</span>
         </button>
-        <button type="button" class="medal-star" style="--x:34%;--y:34%;--i:3" data-template="medal-obmep-2025">
+        <button type="button" class="medal-star" style="--x:34%;--y:34%;--i:3" data-template="medal-obmep-2025" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-honra"></span>
+          <span class="medal-star-label">OBMEP · Menção Honrosa</span>
           <span class="sr-only">Menção Honrosa Nacional — OBMEP, 2025</span>
         </button>
-        <button type="button" class="medal-star" style="--x:66%;--y:36%;--i:4" data-template="medal-obmf-2025">
+        <button type="button" class="medal-star" style="--x:66%;--y:36%;--i:4" data-template="medal-obmf-2025" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-prata"></span>
+          <span class="medal-star-label">OBMF · Prata</span>
           <span class="sr-only">Medalha de prata — Olimpíada Brasileira de Matemática Financeira, 2025</span>
         </button>
-        <button type="button" class="medal-star" style="--x:12%;--y:48%;--i:5" data-template="medal-obgp-2025">
+        <button type="button" class="medal-star" style="--x:12%;--y:48%;--i:5" data-template="medal-obgp-2025" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-bronze"></span>
+          <span class="medal-star-label">OBGP · Bronze</span>
           <span class="sr-only">Medalha de bronze — Olimpíada Brasileira de Geopolítica, 2025</span>
         </button>
-        <button type="button" class="medal-star" style="--x:88%;--y:50%;--i:6" data-template="medal-obgp-2024">
+        <button type="button" class="medal-star" style="--x:88%;--y:50%;--i:6" data-template="medal-obgp-2024" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-bronze"></span>
+          <span class="medal-star-label">OBGP · Bronze</span>
           <span class="sr-only">Medalha de bronze — Olimpíada Brasileira de Geopolítica, 2024</span>
         </button>
-        <button type="button" class="medal-star" style="--x:50%;--y:58%;--i:7" data-template="medal-mandacaru-2023">
+        <button type="button" class="medal-star" style="--x:50%;--y:58%;--i:7" data-template="medal-mandacaru-2023" aria-haspopup="dialog">
           <span class="medal-star-dot medal-star-bronze"></span>
+          <span class="medal-star-label">Mandacaru · Bronze</span>
           <span class="sr-only">3º lugar, bronze — Olimpíada Mandacaru de Matemática, 2023</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:74%;--y:66%;--i:8" data-template="medal-obmep-2026" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-honra"></span>
+          <span class="medal-star-label">OBMEP · Menção Honrosa</span>
+          <span class="sr-only">Menção Honrosa Nacional — OBMEP, 2026</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:28%;--y:70%;--i:9" data-template="medal-ol-2026" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-bronze"></span>
+          <span class="medal-star-label">OL · Bronze</span>
+          <span class="sr-only">Medalha de bronze — 16ª Olimpíada de Literatura, 2026 · 299º lugar · 884 pontos</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:30%;--y:86%;--i:10" data-template="medal-expressarte-2015" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-ouro"></span>
+          <span class="medal-star-label">ExpressArte · 1º lugar</span>
+          <span class="sr-only">ExpressArte 2015 — primeiro lugar na categoria desenho</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:48%;--y:78%;--i:11" data-template="medal-onhb-2025" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-participacao"></span>
+          <span class="medal-star-label">ONHB · Fase 3</span>
+          <span class="sr-only">ONHB 2025 — avanço até a terceira fase</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:88%;--y:82%;--i:12" data-template="medal-obli-2025" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-participacao"></span>
+          <span class="medal-star-label">OBLI · Participação</span>
+          <span class="sr-only">Participação na OBLI 2025</span>
+        </button>
+        <button type="button" class="medal-star" style="--x:12%;--y:84%;--i:13" data-template="medal-onhb-2024" aria-haspopup="dialog">
+          <span class="medal-star-dot medal-star-participacao"></span>
+          <span class="medal-star-label">ONHB · Fase 2</span>
+          <span class="sr-only">ONHB 2024 — avanço até a segunda fase</span>
         </button>
       </div>
 
       <p class="sky-frame-credit">
-        <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener">A Noite Estrelada</a>,
-        Vincent van Gogh, 1889 · Museum of Modern Art · reprodução em domínio público (Google Art Project, via Wikimedia Commons)
+        <a href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg" target="_blank" rel="noopener">A Noite Estrelada</a>,
+        Vincent van Gogh, 1889 · Museum of Modern Art · reprodução em domínio público (via Wikimedia Commons)
       </p>
+
+      <ul class="sky-legend">
+        <li><span><i class="k-ouro"></i> 8 medalhas</span></li>
+        <li><span><i class="k-prata"></i> Ouro, prata e bronze</span></li>
+        <li><span><i class="k-honra"></i> Menções honrosas e participações</span></li>
+        <li><span>14 estrelas · 2015 a 2026</span></li>
+      </ul>
+
+      <noscript>
+        <p class="sky-noscript">Os detalhes de cada estrela dependem de JavaScript. A lista completa, com todos os 14 registros, está na <a href="conquistas/">página de conquistas</a>.</p>
+      </noscript>
     </div>
   </section>
 
@@ -242,12 +452,38 @@
       <span class="medal-tag medal-bronze">3º lugar · Bronze</span>
       <h3>Olimpíada Mandacaru de Matemática</h3>
       <p class="achievement-meta">2023 · Área: Matemática</p>
-      <p>Competição de matemática com forte identidade regional nordestina — seus níveis levam nomes como Cajuína, Luiz Gonzaga, Zumbi dos Palmares e Lampião, em referência à cultura do Sertão. Resultado: terceiro lugar, com reconhecimento em bronze, conforme certificado do estudante.</p>
+      <p>Competição de matemática com forte identidade regional nordestina — seus níveis levam nomes como Cajuína, Luiz Gonzaga, Zumbi dos Palmares e Lampião, em referência à cultura do Sertão. Resultado: terceiro lugar, com reconhecimento em bronze, conforme certificado do estudante. Foi minha primeira medalha.</p>
       <p class="achievement-link"><a href="https://olimpiadamandacaru.com.br/" target="_blank" rel="noopener">Página oficial da Olimpíada Mandacaru</a></p>
     </template>
-
-    <!-- Conteúdo dos marcos de "Minha Trajetória" (mesmo <dialog> acima) -->
-    <template id="trajetoria-2015">
+    <template id="medal-obmep-2026">
+      <span class="medal-tag medal-honra">Menção Honrosa Nacional</span>
+      <h3>21ª Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP)</h3>
+      <p class="achievement-meta">Edição 2026 · Organização: IMPA · Área: Matemática</p>
+      <p>Na 21ª edição da OBMEP (2026), recebi novamente o Certificado de Menção Honrosa Nacional, repetindo o resultado conquistado na edição anterior (2025). A distinção é diferente das medalhas nacionais de ouro, prata e bronze.</p>
+      <p class="achievement-link"><a href="https://www.obmep.org.br/" target="_blank" rel="noopener">Página oficial da OBMEP</a></p>
+    </template>
+    <template id="medal-onhb-2025">
+      <span class="medal-tag">Fase 3</span>
+      <h3>Olimpíada Nacional em História do Brasil (ONHB)</h3>
+      <p class="achievement-meta">2025 · Área: História do Brasil · Etapa alcançada: 3ª fase</p>
+      <p>Participação na edição de 2025 da ONHB, avançando até a terceira fase da competição, que propõe desafios de investigação e interpretação histórica a partir de documentos e diferentes fontes.</p>
+      <p class="achievement-link"><a href="https://www.olimpiadadehistoria.com.br/" target="_blank" rel="noopener">Site oficial da ONHB</a></p>
+    </template>
+    <template id="medal-obli-2025">
+      <span class="medal-tag">Participação</span>
+      <h3>Olimpíada Brasileira de Língua Inglesa (OBLI)</h3>
+      <p class="achievement-meta">2025 · Organização: Seleta Educação · Área: Língua Inglesa</p>
+      <p>Participação na OBLI 2025, competição nacional que trabalha habilidades de leitura, vocabulário, gramática e compreensão do inglês em diferentes contextos.</p>
+      <p class="achievement-link"><a href="https://www.seletaeducacao.com.br/obli.html" target="_blank" rel="noopener">Página oficial da OBLI</a></p>
+    </template>
+    <template id="medal-onhb-2024">
+      <span class="medal-tag">Fase 2</span>
+      <h3>Olimpíada Nacional em História do Brasil (ONHB)</h3>
+      <p class="achievement-meta">2024 · Área: História do Brasil · Etapa alcançada: 2ª fase</p>
+      <p>Participação na edição de 2024 da ONHB, avançando até a segunda fase da competição nacional de conhecimento histórico.</p>
+      <p class="achievement-link"><a href="https://www.olimpiadadehistoria.com.br/" target="_blank" rel="noopener">Site oficial da ONHB</a></p>
+    </template>
+    <template id="medal-expressarte-2015">
       <span class="resultado-tag resultado-primeiro-lugar">1º lugar · ExpressArte 2015</span>
       <h3>ExpressArte 2015 — “A Luta do Povo Sertanejo”</h3>
       <p class="achievement-meta">2015 · 1º lugar · Categoria: desenho · Petrolina, Pernambuco</p>
@@ -255,62 +491,36 @@
       <p class="achievement-link"><a href="https://www.carlosbritto.com/secretaria-de-educacao-de-petrolina-divulga-resultado-do-concurso-expressarte-2015/" target="_blank" rel="noopener noreferrer">Ver matéria do Blog do Carlos Britto (20/10/2015)</a></p>
       <p class="pending-note">A matéria registra a seleção do desenho na relação parcial; a classificação em 1º lugar e o notebook recebido como prêmio são informações complementares do meu relato pessoal.</p>
     </template>
-    <template id="trajetoria-2023">
-      <span class="medal-tag medal-bronze">3º lugar · Bronze</span>
-      <h3>Olimpíada Mandacaru de Matemática</h3>
-      <p class="achievement-meta">2023 · Área: Matemática</p>
-      <p>Competição de matemática com forte identidade regional nordestina — seus níveis levam nomes como Cajuína, Luiz Gonzaga, Zumbi dos Palmares e Lampião, em referência à cultura do Sertão. Resultado: terceiro lugar, com reconhecimento em bronze — minha primeira medalha.</p>
-      <p class="achievement-link"><a href="https://olimpiadamandacaru.com.br/" target="_blank" rel="noopener">Página oficial da Olimpíada Mandacaru</a></p>
-    </template>
-    <template id="trajetoria-2024">
-      <span class="medal-tag medal-bronze">Medalha de bronze</span>
-      <h3>Olimpíada Brasileira de Geopolítica (OBGP)</h3>
-      <p class="achievement-meta">2024 · Organização: Seleta Educação · Área: Geopolítica</p>
-      <p>Minha primeira participação na OBGP — o ponto de partida de uma sequência de três edições consecutivas, com evolução de resultado a cada ano (bronze em 2024, bronze em 2025, prata em 2026).</p>
-      <p class="achievement-link"><a href="https://www.seletaeducacao.com.br/obgp" target="_blank" rel="noopener">Página oficial da OBGP</a></p>
-    </template>
-    <template id="trajetoria-2025">
-      <span class="medal-tag medal-honra">Reconhecimento nacional</span>
-      <h3>Um ano com quatro resultados</h3>
-      <p class="achievement-meta">2025 · Geopolítica · Matemática Financeira · Geoinformação · Matemática</p>
-      <p>Menção Honrosa Nacional na 20ª OBMEP (IMPA, com apoio do MEC e do MCTI); prata na Olimpíada Brasileira de Matemática Financeira (OBMF); prata na Olimpíada Brasileira de Geoinformação (OBGE); e bronze na segunda participação na OBGP.</p>
-      <p class="achievement-link">
-        <a href="https://www.obmep.org.br/" target="_blank" rel="noopener">OBMEP</a> ·
-        <a href="https://www.seletaeducacao.com.br/obmf" target="_blank" rel="noopener">OBMF</a> ·
-        <a href="https://olimpiadadegeoinformacao.com.br/" target="_blank" rel="noopener">OBGE</a> ·
-        <a href="https://www.seletaeducacao.com.br/obgp" target="_blank" rel="noopener">OBGP</a>
-      </p>
-      <p class="achievement-link"><a href="conquistas/">Ver todos os detalhes na página de Conquistas</a></p>
-    </template>
-    <template id="trajetoria-2026">
-      <span class="resultado-tag">Três medalhas em 2026</span>
-      <h3>Ciência, Geopolítica e Literatura</h3>
-      <p class="achievement-meta">2026 · Biologia · Geopolítica · Literatura</p>
-      <p>O ano reúne três medalhas: ouro na primeira participação no Torneio Nacional de Biologia (TNBio), prata na terceira participação consecutiva na OBGP e bronze na 16ª Olimpíada de Literatura. Na OL, categoria Júnior 29, a obra <em>A Revolução dos Bichos</em> rendeu 884/1.000 pontos e o 299º lugar. Também houve classificação para a segunda fase da 21ª OBMEP; o resultado final segue aguardando divulgação oficial.</p>
-      <p class="achievement-link">
-        <a href="https://www.seletaeducacao.com.br/tnbio" target="_blank" rel="noopener">TNBio</a> ·
-        <a href="https://www.seletaeducacao.com.br/obgp" target="_blank" rel="noopener">OBGP</a> ·
-        <a href="https://www.olimpiadadeliteratura.com.br/resultados/a-revolucao-dos-bichos-2" target="_blank" rel="noopener">Resultado da OL</a> ·
-        <a href="https://www.obmep.org.br/" target="_blank" rel="noopener">OBMEP</a>
-      </p>
-    </template>
   </div>
 
-  <section class="highlights">
+  <!-- ============================================================
+       DESTAQUES — vitrine das edições recentes, com números
+       derivados dos registros reais.
+       ============================================================ -->
+  <section class="highlights" aria-labelledby="highlights-title">
     <div class="wrap">
-      <p class="section-label">Conquistas recentes</p>
-      <h2>Últimas edições</h2>
-      <p class="section-intro">Um recorte das participações mais recentes. A lista completa, com todas as edições desde 2015, está na página de conquistas.</p>
+      <header class="obs-head">
+        <div class="obs-head-top">
+          <span class="obs-head-index">III</span>
+          <span class="obs-head-rule"></span>
+          <span class="section-label">Conquistas recentes</span>
+          <span class="obs-head-rule"></span>
+        </div>
+        <h2 id="highlights-title">Últimas edições</h2>
+        <p class="section-intro">Um recorte das participações mais recentes. A lista completa, com todos os 14 registros desde 2015, está na página de conquistas.</p>
+      </header>
 
       <div class="card-grid">
         <article class="highlight-card">
+          <span class="obs-figure" aria-hidden="true">01</span>
           <span class="medal-tag medal-ouro">Ouro</span>
           <h3>Torneio Nacional de Biologia (TNBio)</h3>
           <p class="meta">2026 · Seleta Educação · Biologia</p>
-          <p>Prova nacional sobre biologia, biodiversidade e ciência da vida, voltada a estudantes de todo o país.</p>
+          <p>Prova nacional sobre biologia, biodiversidade e ciência da vida, voltada a estudantes de todo o país. Primeira participação, com resultado em ouro.</p>
         </article>
 
         <article class="highlight-card">
+          <span class="obs-figure" aria-hidden="true">02</span>
           <span class="medal-tag medal-prata">Prata</span>
           <h3>Olimpíada Brasileira de Geopolítica (OBGP)</h3>
           <p class="meta">2026 · Seleta Educação · Geopolítica</p>
@@ -318,6 +528,7 @@
         </article>
 
         <article class="highlight-card">
+          <span class="obs-figure" aria-hidden="true">884</span>
           <span class="medal-tag medal-bronze">Bronze · 299º lugar</span>
           <h3>16ª Olimpíada de Literatura (OL)</h3>
           <p class="meta">2026 · Júnior 29 · 884/1000 pontos</p>
@@ -325,49 +536,51 @@
         </article>
 
         <article class="highlight-card">
+          <span class="obs-figure" aria-hidden="true">04</span>
           <span class="resultado-tag">Quatro resultados</span>
           <h3>Um ano de conquistas em 2025</h3>
           <p class="meta">Geopolítica · Geoinformação · Matemática Financeira · Matemática</p>
-          <p>Medalhas de prata na OBGE e na OBMF, bronze na OBGP e Menção Honrosa Nacional na 20ª OBMEP.</p>
+          <p>Medalhas de prata na OBGE e na OBMF, bronze na OBGP e Menção Honrosa Nacional na 20ª OBMEP — distinção que não é medalha.</p>
         </article>
       </div>
 
-      <p style="margin-top:2.2rem;"><a class="btn btn-ghost-light" href="conquistas/">Ver a trajetória completa, de 2015 a 2026</a></p>
+      <p style="margin-top:2.4rem;"><a class="btn btn-ghost-light" href="conquistas/">Ver a trajetória completa, de 2015 a 2026</a></p>
     </div>
   </section>
 
-  <!--
-    "Minha Trajetória": a caneta desenha um traço dourado horizontal uma
-    única vez, da esquerda para a direita, revelando cinco marcos da
-    caminhada acadêmica. Cada marco abre o mesmo <dialog> nativo já usado
-    em "Um céu de conquistas" (ver <template>s logo abaixo, dentro do
-    <div hidden> que já existe). Conteúdo sempre visível no HTML, mesmo
-    sem JavaScript ou com animações reduzidas.
-  -->
-  
-
-  <section class="areas">
+  <!-- ============================================================
+       ÁREAS DE INTERESSE — identidade sutil por disciplina
+       ============================================================ -->
+  <section class="areas" aria-labelledby="areas-title">
     <div class="wrap">
-      <p class="section-label">Áreas de interesse</p>
-      <h2>Onde concentro meus estudos</h2>
+      <header class="obs-head">
+        <div class="obs-head-top">
+          <span class="obs-head-index">IV</span>
+          <span class="obs-head-rule"></span>
+          <span class="section-label">Áreas de interesse</span>
+          <span class="obs-head-rule"></span>
+        </div>
+        <h2 id="areas-title">Onde concentro meus estudos</h2>
+      </header>
+
       <ul class="area-list">
-        <li>
+        <li data-area="historia" data-glyph="❦">
           <h3>História &amp; Geografia</h3>
           <p>Minha maior paixão dentro dos estudos — e a área em que pretendo seguir como professor.</p>
         </li>
-        <li>
+        <li data-area="geopolitica" data-glyph="✵">
           <h3>Geopolítica &amp; Relações Internacionais</h3>
           <p>Entender como geografia, política e economia se cruzam para explicar o mundo atual.</p>
         </li>
-        <li>
+        <li data-area="matematica" data-glyph="∑">
           <h3>Matemática &amp; Raciocínio Lógico</h3>
           <p>Desafios que exigem lógica, interpretação e organização de ideias.</p>
         </li>
-        <li>
+        <li data-area="ciencias" data-glyph="⚗">
           <h3>Biologia &amp; Ciências</h3>
           <p>Curiosidade pela vida, pela natureza e por como os sistemas biológicos funcionam.</p>
         </li>
-        <li>
+        <li data-area="tecnologia" data-glyph="⌘">
           <h3>Informática &amp; Tecnologia</h3>
           <p>Interesse em programação e no desenvolvimento de pequenos projetos.</p>
         </li>
@@ -377,8 +590,15 @@
 
   <section class="about-blurb">
     <div class="wrap">
-      <p class="section-label">Sobre este portfólio</p>
-      <h2 class="prose">Um registro público da minha trajetória acadêmica</h2>
+      <header class="obs-head">
+        <div class="obs-head-top">
+          <span class="obs-head-index">V</span>
+          <span class="obs-head-rule"></span>
+          <span class="section-label">Sobre este portfólio</span>
+          <span class="obs-head-rule"></span>
+        </div>
+        <h2 class="prose">Um registro público da minha trajetória acadêmica</h2>
+      </header>
       <p class="prose">
         Este site reúne, de forma organizada, os registros das olimpíadas e desafios acadêmicos
         dos quais participei desde 2015. A ideia é simples: ter um espaço público e confiável
@@ -389,11 +609,18 @@
     </div>
   </section>
 
-  <section class="sources">
+  <section class="sources" aria-labelledby="sources-title">
     <div class="wrap">
-      <p class="section-label">Fontes e páginas oficiais</p>
-      <h2>Onde conferir cada competição</h2>
-      <p class="section-intro">Páginas oficiais das organizações responsáveis pelas olimpíadas citadas neste portfólio.</p>
+      <header class="obs-head">
+        <div class="obs-head-top">
+          <span class="obs-head-index">VI</span>
+          <span class="obs-head-rule"></span>
+          <span class="section-label">Fontes e páginas oficiais</span>
+          <span class="obs-head-rule"></span>
+        </div>
+        <h2 id="sources-title">Onde conferir cada competição</h2>
+        <p class="section-intro">Páginas oficiais das organizações responsáveis pelas olimpíadas citadas neste portfólio.</p>
+      </header>
       <ul class="source-list">
         <li><a href="https://www.seletaeducacao.com.br/obgp" target="_blank" rel="noopener">Olimpíada Brasileira de Geopolítica (OBGP) <span class="label">seletaeducacao.com.br</span></a></li>
         <li><a href="https://www.seletaeducacao.com.br/tnbio" target="_blank" rel="noopener">Torneio Nacional de Biologia (TNBio) <span class="label">seletaeducacao.com.br</span></a></li>
@@ -416,7 +643,6 @@
       Portfólio acadêmico · Petrolina, PE
     </div>
     <p class="footer-note">Conheça também meu estúdio independente: <a href="https://davidgarcia15.github.io/Cabra-da-Peste-Studios/">Cabra da Peste Studios</a>.</p>
-    <p class="footer-note">Me encontre: <a href="https://www.linkedin.com/in/marcos-david-alves-garcia-293692455/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/DavidGarcia15" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     <p class="footer-note">
       Portfólio pessoal e independente, sem vínculo institucional com as organizações das
       olimpíadas citadas. Medalhas, classificações e anos seguem os certificados e resultados

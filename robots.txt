@@ -1,6 +1,6 @@
-# Permite que todos os robôs rastreiem o site por completo.
+# Permite que todos os robos rastreiem o site por completo.
 User-agent: *
 Allow: /
 
-# Sitemap do portfólio acadêmico
+# Sitemap do portfolio academico
 Sitemap: https://davidgarcia15.github.io/marcosdavidalvesgarcia.github.io./sitemap.xml
