@@ -3400,3 +3400,5 @@ html.site-lite .story-rail { backdrop-filter: none !important; background: #0714
 
 /* A barra de progresso permanece visível logo abaixo do cabeçalho fixo. */
 .story-progress-track { top: 4.2rem; }
+
+.story-presentation > .story-progress-track { position: sticky; top: 4.2rem; z-index: 80; }
