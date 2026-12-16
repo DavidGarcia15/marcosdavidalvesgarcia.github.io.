@@ -481,3 +481,95 @@
     });
   }
 })();
+
+
+/* ---------- Apresentação narrativa: Minha Trajetória ---------- */
+(function () {
+  "use strict";
+
+  var presentation = document.querySelector(".story-presentation");
+  if (!presentation) return;
+
+  var scenes = Array.prototype.slice.call(presentation.querySelectorAll("[data-scene]"));
+  var links = Array.prototype.slice.call(presentation.querySelectorAll(".story-rail-link"));
+  var currentNumber = presentation.querySelector(".story-current-number");
+  var progressFill = presentation.querySelector(".story-progress-fill");
+  var activeIndex = 0;
+  var frameRequested = false;
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!scenes.length) return;
+  presentation.classList.add("js-ready");
+
+  function activateScene(scene) {
+    var index = scenes.indexOf(scene);
+    if (index < 0 || index === activeIndex && scene.classList.contains("is-active")) return;
+    activeIndex = index;
+
+    scenes.forEach(function (item, itemIndex) {
+      item.classList.toggle("is-active", itemIndex === index);
+      if (itemIndex <= index) item.classList.add("is-seen");
+    });
+
+    links.forEach(function (link, linkIndex) {
+      var current = linkIndex === index;
+      link.classList.toggle("is-active", current);
+      if (current) {
+        link.setAttribute("aria-current", "step");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (currentNumber) {
+      currentNumber.textContent = String(index + 1).padStart(2, "0");
+    }
+  }
+
+  function updateProgress() {
+    var rect = presentation.getBoundingClientRect();
+    var total = Math.max(presentation.offsetHeight - window.innerHeight, 1);
+    var travelled = Math.min(total, Math.max(0, -rect.top));
+    var percent = Math.max(0, Math.min(100, travelled / total * 100));
+    if (progressFill) progressFill.style.width = percent.toFixed(2) + "%";
+    frameRequested = false;
+  }
+
+  function requestProgressUpdate() {
+    if (frameRequested) return;
+    frameRequested = true;
+    window.requestAnimationFrame(updateProgress);
+  }
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-seen");
+        activateScene(entry.target);
+      });
+    }, {
+      root: null,
+      rootMargin: "-34% 0px -42% 0px",
+      threshold: 0
+    });
+
+    scenes.forEach(function (scene) { observer.observe(scene); });
+  } else {
+    scenes.forEach(function (scene) { scene.classList.add("is-seen"); });
+    activateScene(scenes[0]);
+  }
+
+  scenes[0].classList.add("is-seen", "is-active");
+  links.forEach(function (link, index) {
+    if (index === 0) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
+  });
+  if (currentNumber) currentNumber.textContent = "01";
+
+  window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+  window.addEventListener("resize", requestProgressUpdate);
+  window.addEventListener("load", updateProgress);
+  updateProgress();
+})();
