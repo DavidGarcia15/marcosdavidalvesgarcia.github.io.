@@ -187,23 +187,23 @@ Referências oficiais usadas neste projeto:
 
 ## 6. Informações já publicadas vs. pendentes de confirmação
 
-### Publicadas (a partir do que foi informado)
+### Publicadas (14 registros no catálogo)
 - TNBio 2026 — medalha de ouro
 - OBGP 2026 — medalha de prata
 - 16ª Olimpíada de Literatura 2026 — medalha de bronze; categoria Júnior 29; obra *A Revolução dos Bichos*; 884/1.000 pontos; 299º lugar
-- OBGE 2025 — medalha de prata
-- OBMF 2025 — medalha de prata
+- 21ª OBMEP 2026 — Menção Honrosa Nacional (não é medalha; repetição do resultado de 2025)
+- ONHB 2025 — avanço até a 3ª fase
+- OBLI 2025 — participação
 - OBGP 2025 — medalha de bronze
+- OBMF 2025 — medalha de prata
+- OBGE 2025 — medalha de prata
 - 20ª OBMEP 2025 — Menção Honrosa Nacional (não é medalha)
+- ONHB 2024 — avanço até a 2ª fase
 - OBGP 2024 — medalha de bronze
 - Olimpíada Mandacaru de Matemática 2023 — 3º lugar / bronze
+- ExpressArte 2015 — 1º lugar em desenho, com “A Luta do Povo Sertanejo” e notebook como prêmio, conforme relato do estudante; a matéria do Carlos Britto confirma a seleção da produção na relação parcial, mas não registra a classificação final nem a premiação.
 
 ### Pendentes (não publicadas como fato definitivo)
-- **ExpressArte 2015** (Petrolina): 1º lugar em desenho com “A Luta do Povo
-  Sertanejo” e notebook como prêmio, conforme relato do estudante; a matéria
-  do Carlos Britto confirma a seleção da produção na relação parcial, mas
-  não registra a classificação final nem a premiação.
-- Classificação para a 2ª fase da OBMEP 2026 (resultado final ainda não informado).
 - Classificação no processo seletivo do IFSertãoPE (Técnico em
   Agropecuária, Campus Petrolina Zona Rural) — só deve ser publicada
   mediante confirmação e comprovante, sem afirmar matrícula ou frequência.
