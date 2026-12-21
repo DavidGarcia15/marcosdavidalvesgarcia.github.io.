@@ -204,7 +204,9 @@ section {
   color: var(--cream);
   position: sticky;
   top: 0;
-  z-index: 100;
+  /* Mantém o cabeçalho e o menu móvel acima das camadas do conteúdo. */
+  z-index: 1000;
+  isolation: isolate;
   border-bottom: 1px solid var(--border-on-navy);
 }
 
