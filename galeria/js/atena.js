@@ -38,7 +38,7 @@ const respostas = [
   {
     id: "conquistas",
     termos: ["principais conquistas", "quais medalhas", "lista de medalhas", "resultados", "premios", "olimpiadas", "conquistas"],
-    texto: "Entre os resultados registrados estão ouro no TNBio 2026; prata na OBGP 2026; bronze na 16ª Olimpíada de Literatura 2026 (categoria Júnior 29, com 884/1.000 pontos e 299º lugar, pela obra A Revolução dos Bichos); prata na OBGE e na OBMF 2025; bronze na OBGP em 2024 e 2025; e terceiro lugar/bronze na Olimpíada Mandacaru de Matemática 2023. Na OBMEP 2025, Marcos recebeu Menção Honrosa Nacional — uma distinção diferente de medalha.",
+    texto: "O catálogo reúne 14 registros: oito medalhas, duas Menções Honrosas Nacionais na OBMEP (2025 e 2026), o primeiro lugar no ExpressArte 2015 e quatro registros de participação ou avanço de fase. Entre as medalhas estão ouro no TNBio 2026; prata na OBGP 2026; bronze na 16ª Olimpíada de Literatura 2026 (categoria Júnior 29, com 884/1.000 pontos e 299º lugar, pela obra A Revolução dos Bichos); prata na OBGE e na OBMF 2025; bronze na OBGP em 2024 e 2025; e terceiro lugar/bronze na Olimpíada Mandacaru de Matemática 2023. Em 2025, Marcos avançou até a terceira fase da ONHB e participou da OBLI; em 2024, avançou até a segunda fase da ONHB.",
     fontes: [
       { texto: "Consultar a página de Conquistas", url: "../conquistas/" },
       { texto: "Página oficial da OBMEP", url: "https://www.obmep.org.br/" }
@@ -56,7 +56,7 @@ const respostas = [
   {
     id: "obmep",
     termos: ["obmep", "mencao honrosa", "menção honrosa", "matematica das escolas publicas"],
-    texto: "Na 20ª OBMEP, edição de 2025, Marcos recebeu Menção Honrosa Nacional. É importante distinguir essa certificação das medalhas de ouro, prata e bronze. A OBMEP é organizada pelo IMPA, com apoio do MEC e do MCTI.",
+    texto: "Marcos recebeu Menção Honrosa Nacional nas duas edições mais recentes registradas: 20ª OBMEP (2025) e 21ª OBMEP (2026). A menção honrosa é uma distinção diferente das medalhas de ouro, prata e bronze. A OBMEP é organizada pelo IMPA, com apoio do MEC e do MCTI.",
     fontes: [
       { texto: "Site oficial da OBMEP", url: "https://www.obmep.org.br/" },
       { texto: "Registro no portfólio", url: "../conquistas/" }
