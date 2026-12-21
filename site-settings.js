@@ -320,7 +320,7 @@
     "O ano atual · Três medalhas": "The current year · Three medals",
     "05": "05",
     "Ciência, Geopolítica e Literatura": "Science, Geopolitics, and Literature",
-    "Ouro no TNBio, prata na OBGP e bronze na Olimpíada de Literatura. A classificação para a segunda fase da OBMEP também faz parte deste capítulo.": "Gold in TNBio, silver in OBGP, and bronze in the Literature Olympiad. Qualifying for the second round of OBMEP is also part of this chapter.",
+    "Ouro no TNBio, prata na OBGP e bronze na Olimpíada de Literatura. Também recebi Menção Honrosa Nacional na 21ª OBMEP, repetindo o resultado de 2025.": "Gold in TNBio, silver in OBGP, and bronze in the Literature Olympiad. I also received a National Honorable Mention in the 21st OBMEP, repeating my 2025 result.",
     "TNBio · Ouro": "TNBio · Gold",
     "OBGP · Prata": "OBGP · Silver",
     "OL · Bronze": "OL · Bronze",
