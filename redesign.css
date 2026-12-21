@@ -1840,8 +1840,8 @@ html.site-lite .obs-notfound-code {
    pontos. Cada registro é uma obra emoldurada com placa de parede.
    ===================================================================== */
 
-/* Abertura: rótulo de sala e legenda de parede (valores derivados dos
-   11 registros publicados: 8 medalhas, 2 distintões, 1 pendente). */
+/* Abertura: rótulo de sala e legenda de parede (14 registros: 8 medalhas,
+   2 menções honrosas e 4 outros resultados). */
 .catalog-kicker {
   margin-bottom: 1.15rem;
   color: var(--obs-blueprint);
