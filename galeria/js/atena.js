@@ -111,9 +111,9 @@ const respostas = [
     fontes: [{ texto: "Áreas de interesse", url: "../sobre/" }]
   },
   {
-    id: "professor",
-    termos: ["quer ser", "futuro professor", "profissao", "carreira", "professor de historia", "professor de geografia"],
-    texto: "Marcos pretende seguir como professor de História e Geografia. O portfólio apresenta esse objetivo como parte de sua trajetória em construção, junto à curiosidade por diferentes áreas do conhecimento.",
+    id: "carreira",
+    termos: ["quer ser", "futuro professor", "profissao", "carreira", "professor de historia", "professor de geografia", "vai trabalhar com historia", "vai trabalhar com geografia"],
+    texto: "História e Geografia estão entre as áreas que mais despertam o interesse de Marcos. Ele considera seguir uma trajetória acadêmica e profissional ligada a esses campos, mas ainda não definiu uma carreira específica. O portfólio apresenta essa escolha como algo em construção.",
     fontes: [{ texto: "Sobre Marcos", url: "../sobre/" }]
   },
   {
